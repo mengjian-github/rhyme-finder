@@ -37,6 +37,7 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
   const [shortlist, setShortlist] = useState<string[]>([]);
   const [pickMode, setPickMode] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
+  const [pickFocus, setPickFocus] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const outputRef = useRef<HTMLDivElement>(null);
 
@@ -130,7 +131,24 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
   const shownPerfect = perfect.slice(0, 30);
   const shownNear = near.slice(0, 30);
 
-  const renderGroup = (title: string, caption: string, rows: RhymeWord[], total: number, empty?: string) => (
+  const movePickFocus = (flatIndex: number, delta: number) => {
+    const rows = Array.from(outputRef.current?.querySelectorAll<HTMLElement>("[data-pick-index]") ?? []);
+    if (rows.length === 0) return;
+    const next = Math.max(0, Math.min(rows.length - 1, flatIndex + delta));
+    const target = rows.find((el) => Number(el.dataset.pickIndex) === next) ?? rows[rows.length - 1];
+    target.focus();
+    setPickFocus(next);
+  };
+
+  const onPickKeyDown = (event: React.KeyboardEvent, flatIndex: number) => {
+    if (event.key === "ArrowDown") { event.preventDefault(); movePickFocus(flatIndex, 1); }
+    else if (event.key === "ArrowUp") { event.preventDefault(); movePickFocus(flatIndex, -1); }
+    else if (event.key === "Home") { event.preventDefault(); movePickFocus(-flatIndex, 0); }
+    else if (event.key === "End") { event.preventDefault(); movePickFocus(999, 0); }
+    else if (event.key === " " || event.key === "Enter") { event.preventDefault(); }
+  };
+
+  const renderGroup = (title: string, caption: string, rows: RhymeWord[], total: number, empty?: string, pickOffset = 0) => (
     <section className="rhyme-group">
       <h3 className="group-title">
         {title} <span className="group-count">({total})</span>
@@ -141,9 +159,27 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
           <p className="group-empty">{empty}</p>
         ) : null
       ) : (
-        <ul className="word-list">
+        <ul className={`word-list${pickMode ? " picking" : ""}`} role={pickMode ? "listbox" : undefined} aria-multiselectable={pickMode ? true : undefined} aria-label={pickMode ? title : undefined}>
           {rows.map((r, i) => (
-            <li className={`word-row${r.syllables > 1 ? " multi" : ""}`} key={`${r.word}-${i}`} style={{ animationDelay: `${Math.min(i * 6, 300)}ms` }}>
+            <li
+              className={`word-row${r.syllables > 1 ? " multi" : ""}`}
+              key={`${r.word}-${i}`}
+              style={{ animationDelay: `${Math.min(i * 6, 300)}ms` }}
+              role={pickMode ? "option" : undefined}
+              aria-selected={pickMode ? shortlist.includes(r.word) : undefined}
+              aria-label={pickMode ? (shortlist.includes(r.word) ? formatMessage(strings.removeFromShortlist, { word: r.word }) : formatMessage(strings.addToShortlist, { word: r.word })) : undefined}
+              tabIndex={pickMode ? (pickFocus === pickOffset + i ? 0 : -1) : undefined}
+              data-pick-index={pickMode ? pickOffset + i : undefined}
+              onClick={pickMode ? () => toggleKeep(r.word) : undefined}
+              onKeyDown={
+                pickMode
+                  ? (e) => {
+                      onPickKeyDown(e, pickOffset + i);
+                      if (e.key === " " || e.key === "Enter") toggleKeep(r.word);
+                    }
+                  : undefined
+              }
+            >
               <span className="word">
                 {endingParts(r.word).stem}
                 <span className={`end${title === strings.nearTitle ? " near" : ""}`}>
@@ -153,15 +189,7 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
               <span className="syll-count">
                 {r.syllables} {strings.syllableSuffix}
               </span>
-              {pickMode && (
-                <button
-                  type="button"
-                  className={`keep${shortlist.includes(r.word) ? " kept" : ""}`}
-                  aria-pressed={shortlist.includes(r.word)}
-                  aria-label={shortlist.includes(r.word) ? formatMessage(strings.removeFromShortlist, { word: r.word }) : formatMessage(strings.addToShortlist, { word: r.word })}
-                  onClick={() => toggleKeep(r.word)}
-                />
-              )}
+              {pickMode && <span aria-hidden="true" className={`keep${shortlist.includes(r.word) ? " kept" : ""}`} />}
             </li>
           ))}
         </ul>
@@ -266,9 +294,10 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
               {filter !== "any" && ` · ${formatMessage(strings.statusFilter, { filter: filter === "4" ? strings.syllableFourPlus : filter })}`}
             </p>
             <div className="result-groups">
-              {renderGroup(strings.perfectTitle, strings.perfectCaption, shownPerfect, perfect.length, perfect.length === 0 ? strings.noPerfect : undefined)}
-              {renderGroup(strings.nearTitle, strings.nearCaption, shownNear, near.length)}
+              {renderGroup(strings.perfectTitle, strings.perfectCaption, shownPerfect, perfect.length, perfect.length === 0 ? strings.noPerfect : undefined, 0)}
+              {renderGroup(strings.nearTitle, strings.nearCaption, shownNear, near.length, undefined, shownPerfect.length)}
             </div>
+            {pickMode && <p className="pick-hint">{strings.pickHint}</p>}
             <div className="shortlist-bar result-export-bar">
               <button type="button" className="bar-btn" aria-expanded={pickMode} onClick={() => setPickMode((v) => !v)}>
                 {pickMode ? strings.donePicking : strings.pickShortlist}

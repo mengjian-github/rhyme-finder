@@ -371,6 +371,9 @@ button[aria-disabled="true"] { cursor: not-allowed; }
 
 .field-action .ss-primary { width: 100%; }
 .keep::before { font-size: 1.35rem; }
+.word-list.picking .word-row { cursor: pointer; border-radius: 10px; }
+.word-list.picking .word-row:focus-visible { outline: 3px solid var(--field); outline-offset: 2px; }
+.pick-hint { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--muted, #6b6b6b); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -55,6 +55,7 @@ const primary = {
   shortlistTitle: "Your shortlist",
   shortlistEmpty: "Words you add while browsing land here.",
   shortlistClear: "Clear shortlist",
+  pickHint: "Pick words to add or remove them from your shortlist.",
   exportTxt: "Download .txt",
   moreResults: "and {count} more — narrow with the syllable filter",
   statusFound: "{perfect} perfect · {near} near",
