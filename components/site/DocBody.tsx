@@ -5,17 +5,22 @@ import { siteConfig } from "@/lib/site-config";
 import { SiteEvents } from "@/components/SiteEvents";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 
-/** Render the approved copy's inline `[text](/href/)` links as real anchors. */
+/** Render the approved copy's inline `[text](/href/)` links as real anchors
+ *  and `**marked**` phrases as strong elements. */
 export function renderInline(body: string): ReactNode[] {
-  const parts = body.split(/(\[[^\]]+\]\([^)]+\))/g);
+  const parts = body.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (!m) return part;
-    return (
-      <a key={i} href={m[2]}>
-        {m[1]}
-      </a>
-    );
+    if (m) {
+      return (
+        <a key={i} href={m[2]}>
+          {m[1]}
+        </a>
+      );
+    }
+    const b = part.match(/^\*\*([^*]+)\*\*$/);
+    if (b) return <strong key={i}>{b[1]}</strong>;
+    return part;
   });
 }
 

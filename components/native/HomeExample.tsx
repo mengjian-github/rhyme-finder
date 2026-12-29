@@ -82,7 +82,7 @@ export default function HomeExample({ strings }: { strings: UiStrings }) {
   const shownNear = near.slice(0, 30);
 
   return (
-    <div className="home-example" id="example" aria-label="Worked example">
+    <div role="group" className="home-example" id="example" aria-label="Worked example">
       <form
         className="home-example-form"
         onSubmit={(e) => { e.preventDefault(); submit(); }}
