@@ -1398,6 +1398,8 @@
     }
   ],
   "footerNote": "Rhyme Finder is an independent site run by its owner, not affiliated with or endorsed by Carnegie Mellon University; pronunciation data comes from CMUdict under its own license. Free to use with no account and no paywall, and rhymes are a writing aid provided as is.",
+  "contactEmail": "hello@rhymefinder.org",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SC7NQ9JY8W",
     "clarity": "100ebcb4gf3",
