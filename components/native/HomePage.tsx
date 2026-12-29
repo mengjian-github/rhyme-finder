@@ -23,7 +23,7 @@ export default async function HomePage() {
             <div className="home-tool">
               <RhymeFinder strings={t} />
             </div>
-            <p className="home-answer">{content.heroText}</p>
+            <p className="home-answer">{renderCopy(content.heroText)}</p>
           </div>
         </section>
         <div className="home-body">
@@ -53,4 +53,22 @@ export default async function HomePage() {
 
 function renderInlineAnswer(text: string) {
   return text;
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }
