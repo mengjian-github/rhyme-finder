@@ -1,0 +1,16 @@
+{
+  "name": "Rhyme Finder",
+  "short_name": "Rhyme Finder",
+  "description": "Type a word and get perfect and near rhymes by pronunciation, grouped by syllable count. Free, private, no sign-up — your query never leaves your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2ecdc",
+  "theme_color": "#f2ecdc",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

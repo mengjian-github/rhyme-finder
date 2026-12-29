@@ -1,0 +1,582 @@
+{
+  "title": "Rhyme Finder — Free Rhyming Dictionary Online",
+  "description": "Rhyme Finder is a free rhyming dictionary by pronunciation. Find perfect and near rhymes by syllables, copy or export TXT, with no sign-up and no stored searches.",
+  "h1": "Free Rhyme Finder",
+  "heroText": "Rhyme Finder is a free rhyming dictionary that listens to how a word ends rather than how it is spelled. Type a word and press Enter for perfect and near rhymes, with no sign-up. Results appear straight away, ready to filter by syllables, copy into a line, or keep in a local shortlist.",
+  "ctas": [
+    {
+      "label": "Find rhymes now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How pronunciation finds rhymes",
+      "body": "Rhyme Finder indexes a bundled Carnegie Mellon pronouncing dictionary on your device. Its pronunciation entries, stress marks and alternate readings decide which words belong together, not shared spelling or a guess from letter endings.",
+      "items": [
+        {
+          "title": "Stress decides the boundary",
+          "body": "In a two-syllable word like allow, stress falls on the second syllable. Its rhyme ending therefore starts at the vowel in the second syllable, not at the opening unstressed syllable."
+        },
+        {
+          "title": "Syllable counts narrow lines",
+          "body": "Syllable filters carry result counts, letting you choose a one-syllable rhyme for a tight bar or a longer word when the melody leaves room for extra beats."
+        },
+        {
+          "title": "Multiple pronunciations stay visible",
+          "body": "A word with more than one recorded pronunciation can match different rhyme families. Dove, for example, has a bird pronunciation and a past-tense pronunciation of dive."
+        },
+        {
+          "title": "Multisyllabic endings count from stress",
+          "body": "A multisyllabic rhyme shares the stressed vowel and everything after it across more than one spoken beat, such as motion and ocean sharing OW SH AH N."
+        },
+        {
+          "title": "Blank input stays calm",
+          "body": "An empty search does not pretend to find a match. It leaves the workspace ready for a real word and keeps example prompts available when you want a starting point."
+        },
+        {
+          "title": "Unknown words get a plain answer",
+          "body": "Names, slang and newly coined words may be absent from the reference dictionary. When a lookup is outside its vocabulary, the tool says so rather than padding the page with spelling matches."
+        },
+        {
+          "title": "No-match states stay separate",
+          "body": "A word can exist in the dictionary yet produce no results under a narrow syllable choice. Relaxing the syllable choice addresses that specific shortage without changing the queried word."
+        },
+        {
+          "title": "License and attribution retained",
+          "body": "The pronunciation data comes from CMUdict, maintained by Carnegie Mellon's Speech Group. Its copyright notice and redistribution conditions are kept with the bundled data, following the [CMUdict repository](https://github.com/cmusphinx/cmudict) and its [license terms](https://github.com/cmusphinx/cmudict/blob/master/LICENSE)."
+        },
+        {
+          "title": "Sound units, not letters",
+          "body": "Each dictionary entry stores a word as a sequence of spoken sound units rather than letters. The comparison runs across those units, which is why silent letters and doubled consonants never change an outcome."
+        },
+        {
+          "title": "Only the last stress counts",
+          "body": "Matching starts at the final stressed vowel. Vowels in unstressed syllables before that point may differ between two partners, and the pairing still holds from the stress onward."
+        },
+        {
+          "title": "Syllable counts come from sound",
+          "body": "Result counts by syllable follow the recorded pronunciation, not a letter-grouping rule. A word whose spelling hides a spoken syllable is still counted the way it is actually said."
+        },
+        {
+          "title": "Punctuation and spacing are trimmed",
+          "body": "Queries arrive cleaned: stray commas, quotation marks and surrounding spaces are removed before the dictionary is consulted, so a pasted line ending cannot silently fail the lookup."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Clean the query",
+          "body": "Typing is case-insensitive, and surrounding punctuation is stripped before lookup. Capitalized Love, love, and love! therefore reach the same dictionary entry instead of being treated as separate search terms."
+        },
+        {
+          "title": "Read the stress mark",
+          "body": "Each dictionary pronunciation carries phonetic sounds with stress markers. The primary stressed vowel and every sound after it form the rhyme ending, so matching depends on spoken rhythm rather than the last letters on the page."
+        },
+        {
+          "title": "Build two result groups",
+          "body": "Words sharing that exact sound sequence from the stressed vowel onward form the perfect group. The separate near group collects endings that overlap partially without matching the whole sound sequence."
+        },
+        {
+          "title": "Order useful words first",
+          "body": "Common words are placed before obscure entries so a writer scanning for a singable word sees familiar choices early. Counts stay attached to the syllable groups as results are narrowed."
+        }
+      ]
+    },
+    {
+      "id": "perfect-vs-near",
+      "title": "Perfect rhymes vs. near rhymes",
+      "body": "A perfect rhyme matches sound from the last stressed vowel to the end. A near rhyme shares enough of that ending to sound related while leaving a clear difference your ear can catch.",
+      "items": [
+        {
+          "title": "Why love rhymes with dove, not move",
+          "body": "Love and the bird name dove end in AH V, so they form a perfect pair. Move ends in UW V, which looks similar in spelling but lands on a different vowel entirely."
+        },
+        {
+          "title": "Eye rhyme is a spelling effect",
+          "body": "Love and move are classic eye rhymes: they look alike on paper yet diverge aloud. Reading them silently on a page can hide a mismatch the listener notices immediately."
+        },
+        {
+          "title": "Homophones sound identical",
+          "body": "Words like night and knight share their entire pronunciation. They work as a perfect rhyme, though their identical sound can make a couplet feel circular unless the meaning shifts strongly."
+        },
+        {
+          "title": "Syllable position shapes emphasis",
+          "body": "A one-syllable rhyme puts weight on a single beat. A longer matching tail spreads that emphasis across several syllables, which can soften a landing or add momentum."
+        },
+        {
+          "title": "Near rhymes widen tough endings",
+          "body": "Short vowel endings with many rhyming partners can produce predictable lists. A near rhyme introduces a slight friction that helps a chorus avoid sounding mechanically assembled."
+        },
+        {
+          "title": "Near does not mean broken",
+          "body": "Many strong songs rely on approximate endings because natural speech and melody tolerate small shifts. The vowel that changes in a near rhyme is the stressed one: motion /ˈmoʊʃən/ vs position /pəˈzɪʃən/ — stressed /oʊ/ vs /ɪ/ — while the unstressed ending /ʃən/ stays identical. The label simply tells you what matches and what changes before you commit to a line."
+        },
+        {
+          "title": "Consonant endings carry weight",
+          "body": "In a closed ending such as light, the final T sound gives the rhyme a crisp stop. When a near partner drops that stop, the line feels more open at its boundary."
+        },
+        {
+          "title": "Stress mismatch breaks the pattern",
+          "body": "Two words can contain similar vowels yet stress different syllables. If the stressed vowel itself differs, the pair will not be treated as sharing the same core ending."
+        },
+        {
+          "title": "Repeated sounds vs. repeated meaning",
+          "body": "Sound matching cannot judge whether a word suits your story. Two technically perfect partners may repeat the same idea, so choose for narrative movement as well as acoustic fit."
+        },
+        {
+          "title": "Rhythm around the rhyme matters",
+          "body": "A dictionary confirms the final sound, not the meter of the whole bar. Say your full line aloud to check where its stresses fall before the last word arrives."
+        },
+        {
+          "title": "Internal echoes use the same ear",
+          "body": "When a line's middle phrase echoes its ending, the underlying test is still vowel and consonant identity. Spotting a strong ending sound can also suggest internal repetitions earlier in the bar."
+        },
+        {
+          "title": "Masculine endings land on one beat",
+          "body": "When the final stressed syllable is also the word's last syllable, the rhyme lands on a single strong beat. Such endings feel decisive and suit punchlines and hard stops."
+        },
+        {
+          "title": "Feminine endings carry an unstressed tail",
+          "body": "An ending whose final syllable is unstressed spreads the match across two beats, as in flying beside crying. That lighter landing gives a verse a softer, more conversational close."
+        },
+        {
+          "title": "Dactylic endings reach back three beats",
+          "body": "Longer endings push the match before the word's final two syllables. They are rarer in the dictionary but produce the most striking multisyllabic effects when a partner exists."
+        },
+        {
+          "title": "Assonance is a near cousin",
+          "body": "Repeating a vowel sound while changing everything after it is assonance, a looser cousin of the near rhyme. It suits sung passages where the melody carries the line."
+        }
+      ],
+      "table": {
+        "caption": "How ending sounds compare",
+        "columns": [
+          "Relationship",
+          "Shared sound pattern",
+          "Example pair",
+          "What the ear hears"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Perfect rhyme",
+              "Identical ending from stressed vowel",
+              "light / night",
+              "The vowel and final consonant resolve together."
+            ],
+            "status": "working",
+            "recordKey": "perfect-light-night",
+            "evidenceRefs": [
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "Perfect rhyme",
+              "Identical ending despite different spelling",
+              "through / blue",
+              "Spelling diverges, but the spoken ending matches."
+            ],
+            "status": "working",
+            "recordKey": "perfect-through-blue",
+            "evidenceRefs": [
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "Near rhyme",
+              "Same vowel, different final consonant",
+              "time / line",
+              "The vowel connects the words; the last consonant breaks full closure."
+            ],
+            "status": "working",
+            "recordKey": "near-time-line",
+            "evidenceRefs": [
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "Near rhyme",
+              "Close ending with changed consonant or unstressed tail",
+              "love / enough",
+              "A shared opening to the ending gives resemblance, not identity."
+            ],
+            "status": "working",
+            "recordKey": "near-love-enough",
+            "evidenceRefs": [
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "examples",
+      "title": "Worked examples and TXT export",
+      "body": "These sample families show what sound-based matching produces in practice. Use them to compare endings, then save a small working set and export it as a plain-text file.",
+      "items": [
+        {
+          "title": "Copy a single candidate",
+          "body": "Copy places a chosen word onto your clipboard so it can go straight into a lyric document, note or message without copying surrounding result labels."
+        },
+        {
+          "title": "Build a local shortlist",
+          "body": "Keep promising candidates beside the search while you compare several queries. The shortlist lives in your browser and can be cleared once a verse or project is finished."
+        },
+        {
+          "title": "Export a TXT list",
+          "body": "TXT export downloads the shortlisted words as plain text, a format that opens cleanly in notes apps, writing software and basic text editors on desktop or mobile."
+        },
+        {
+          "title": "Examples make testing fast",
+          "body": "The starter examples love, time and night exercise different endings: a voiced final V, a nasal M and a crisp T. Each gives a quick check that grouping and syllable labels work."
+        },
+        {
+          "title": "Change the query cleanly",
+          "body": "Starting a new lookup clears stale results from the previous word. You never read yesterday's rhymes beside today's candidates while revising quickly."
+        },
+        {
+          "title": "Use spelling variety deliberately",
+          "body": "Through and blue prove that irregular spelling is no obstacle to matching sound. Conversely, similar endings in print can hide words you would never sing together."
+        },
+        {
+          "title": "Test both readings of an ambiguous word",
+          "body": "Words like wind and read carry two recorded pronunciations, and each reading can open a different rhyme family. Check both groups before deciding a word has no useful partner."
+        },
+        {
+          "title": "Narrow a crowded family by syllables",
+          "body": "Large families such as the one behind time can return dozens of partners. Sorting by syllable length brings two-beat and three-beat candidates forward for longer melodic lines."
+        },
+        {
+          "title": "Keep a stanza's register consistent",
+          "body": "A candidate list mixes everyday and literary words. Choose entries whose formality matches the surrounding lines, because a rhyme that fits the sound can still break the tone."
+        },
+        {
+          "title": "Shortlist per section, not per song",
+          "body": "Exporting the shortlist between verses keeps each section's candidate pool small and readable, which makes the final TXT file easier to scan while you revise."
+        }
+      ],
+      "table": {
+        "caption": "Tested rhyme families and writing uses",
+        "columns": [
+          "Search word",
+          "Perfect examples",
+          "Near-rhyme direction",
+          "Writing note"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "love",
+              "above, glove, dove (bird)",
+              "enough, off (looser consonant)",
+              "Pairs well with devotion or contrast themes."
+            ],
+            "status": "working",
+            "recordKey": "family-love",
+            "evidenceRefs": [
+              "ev_001",
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "time",
+              "rhyme, climb, dime",
+              "line, mind (near ending)",
+              "Good for urgency or passing-season images."
+            ],
+            "status": "working",
+            "recordKey": "family-time",
+            "evidenceRefs": [
+              "ev_001",
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "night",
+              "light, write, sight",
+              "life, like (final consonant shifts)",
+              "Strong closed ending for decisive line breaks."
+            ],
+            "status": "working",
+            "recordKey": "family-night",
+            "evidenceRefs": [
+              "ev_001",
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "blue",
+              "through, two, crew",
+              "bloom (adds a final M)",
+              "Spelling differs sharply while sound stays aligned."
+            ],
+            "status": "working",
+            "recordKey": "family-blue",
+            "evidenceRefs": [
+              "ev_001",
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "cat",
+              "hat, flat",
+              "back, black (near ending)",
+              "Check each group's label before choosing a pair."
+            ],
+            "status": "working",
+            "recordKey": "family-cat",
+            "evidenceRefs": [
+              "ev_001",
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "motion",
+              "ocean, devotion, emotion",
+              "position (unstressed vowel shifts)",
+              "A multisyllabic family with room for movement."
+            ],
+            "status": "working",
+            "recordKey": "family-motion",
+            "evidenceRefs": [
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "heaven",
+              "seven, eleven",
+              "given (vowel quality differs)",
+              "Familiar words keep longer phrases accessible."
+            ],
+            "status": "working",
+            "recordKey": "family-heaven",
+            "evidenceRefs": [
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "marriage",
+              "carriage",
+              "manage (consonant pattern shifts)",
+              "Stress falls on the opening syllable."
+            ],
+            "status": "working",
+            "recordKey": "family-marriage",
+            "evidenceRefs": [
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "flow",
+              "go, though, snow",
+              "sole (closing L added)",
+              "Open vowel endings sound sustained and light."
+            ],
+            "status": "working",
+            "recordKey": "family-flow",
+            "evidenceRefs": [
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          },
+          {
+            "cells": [
+              "stay",
+              "day, weigh, away",
+              "made (added final D)",
+              "Common partners suit clear, direct choruses."
+            ],
+            "status": "working",
+            "recordKey": "family-stay",
+            "evidenceRefs": [
+              "ev_364"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://github.com/cmusphinx/cmudict"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What Rhyme Finder cannot promise",
+      "body": "Rhyme Finder checks pronunciations recorded in a reference dictionary and returns candidate words. It does not write verses, judge artistic quality, or cover every accent and coined expression.",
+      "items": [
+        {
+          "title": "CMU coverage has gaps",
+          "body": "The Carnegie Mellon Speech Group notes that its dictionary contains errors, omissions and inconsistencies despite ongoing corrections; see its [project README](https://raw.githubusercontent.com/cmusphinx/cmudict/master/README). Proper names, brand terms and very recent slang are especially likely to be missing."
+        },
+        {
+          "title": "One reference accent is used",
+          "body": "Pronunciations reflect the dictionary's US English reference entries. A rhyme that matches in those entries may sound closer or farther in another regional accent, so trust your own spoken delivery."
+        },
+        {
+          "title": "No lyric generation",
+          "body": "The tool supplies words and leaves every line, image and decision to you. There is no AI verse writer, autocomplete paragraph or prompt box trying to finish the song for you."
+        },
+        {
+          "title": "Queries stay out of server logs",
+          "body": "Searches are matched inside the browser, and search text is not stored on the server. Anonymous usage counts may record that a successful lookup happened, without recording the word or other input text."
+        },
+        {
+          "title": "Shortlists depend on this browser",
+          "body": "Saved shortlist items are local conveniences rather than cloud documents. Clearing browser storage, switching browsers or changing devices can separate you from an unsaved list, so export important sets."
+        },
+        {
+          "title": "Privacy details are published",
+          "body": "For the full account of browser storage, anonymous event counts and data handling, read the [privacy policy](/privacy/) before saving sensitive working notes."
+        },
+        {
+          "title": "Wrong entries can be reported",
+          "body": "If a returned rhyme sounds wrong in the reference accent, or a common word behaves unexpectedly, send the word and what you expected through the [contact page](/contact/)."
+        },
+        {
+          "title": "Terms govern site use",
+          "body": "The service is provided as a free writing aid without a promise of fitness for a particular project. The [terms of use](/terms/) explain acceptable use and warranty boundaries."
+        },
+        {
+          "title": "Independent and unaffiliated",
+          "body": "Rhyme Finder is an independent site run by its owner and is not affiliated with, endorsed by, or officially connected to Carnegie Mellon University or other rhyming services it names."
+        },
+        {
+          "title": "Rhyme schemes are left to you",
+          "body": "The tool returns partners for one word at a time. Whether your verse follows ABAB, AABB or no fixed pattern is a writing decision it does not make or check."
+        },
+        {
+          "title": "English entries only",
+          "body": "The bundled dictionary covers English words, so queries in other languages return the plain unknown-word answer instead of an approximation built from spelling."
+        },
+        {
+          "title": "Reduced syllables can read differently",
+          "body": "A syllable count reflects the careful recorded pronunciation. In fast or sung delivery an unstressed syllable may nearly disappear, so treat the counts as a guide rather than a ruling."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the exported words in a commercial song?",
+      "answer": "Yes. Individual words and rhyming suggestions are raw materials for your own writing, and you may use the TXT file in commercial lyrics. Rhyme Finder does not claim ownership of your song or of the words you arrange with it. Use the lists as prompts rather than copying any existing song's distinctive expression."
+    },
+    {
+      "question": "Should a chorus use perfect rhymes every time?",
+      "answer": "Not necessarily. Perfect rhymes give a chorus a clean, memorable sense of resolution, which suits hooks and repeated refrains. Near rhymes can keep a verse from sounding sing-song or overly neat. A practical approach is to test the perfect group for your main hook, then check near candidates when the obvious words have become predictable."
+    },
+    {
+      "question": "How do I avoid cliché rhyme pairs?",
+      "answer": "Write down the image or action your line needs before looking at the results, then pass over the first familiar pair if it says only what listeners expect. Look for a candidate that introduces a concrete object, a specific place or an unexpected verb. Saying the pair inside the whole line aloud quickly reveals whether it adds a fresh turn."
+    },
+    {
+      "question": "Can a rhyme span more than one word at the end of a line?",
+      "answer": "Yes. Writers often match a single multisyllabic ending word with a short phrase whose stressed vowel and following sounds align. Treat the spoken phrase as a unit and test it aloud at normal performance speed. Dictionary results give you single-word candidates to build those phrases from, while your ear decides whether the timing of the full phrase lands cleanly."
+    },
+    {
+      "question": "What should I include when reporting a wrong rhyme?",
+      "answer": "Include the exact search word, the candidate you expected to appear or disappear, and which pronunciation you used if the word has more than one reading. Mentioning the accent you speak helps explain a difference between dictionary pronunciation and everyday speech. Send those details through the contact form so the dictionary entry and matching behavior can be checked directly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Rhyme Finder",
+        "url": "https://rhymefinder.org/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "description": "A free pronunciation-based rhyming dictionary for perfect and near rhymes, syllable filtering, local shortlists and TXT export.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use the exported words in a commercial song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Individual words and rhyming suggestions are raw materials for your own writing, and you may use the TXT file in commercial lyrics. Rhyme Finder does not claim ownership of your song or of the words you arrange with it. Use the lists as prompts rather than copying any existing song's distinctive expression."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should a chorus use perfect rhymes every time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not necessarily. Perfect rhymes give a chorus a clean, memorable sense of resolution, which suits hooks and repeated refrains. Near rhymes can keep a verse from sounding sing-song or overly neat. A practical approach is to test the perfect group for your main hook, then check near candidates when the obvious words have become predictable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I avoid cliché rhyme pairs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write down the image or action your line needs before looking at the results, then pass over the first familiar pair if it says only what listeners expect. Look for a candidate that introduces a concrete object, a specific place or an unexpected verb. Saying the pair inside the whole line aloud quickly reveals whether it adds a fresh turn."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a rhyme span more than one word at the end of a line?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Writers often match a single multisyllabic ending word with a short phrase whose stressed vowel and following sounds align. Treat the spoken phrase as a unit and test it aloud at normal performance speed. Dictionary results give you single-word candidates to build those phrases from, while your ear decides whether the timing of the full phrase lands cleanly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I include when reporting a wrong rhyme?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Include the exact search word, the candidate you expected to appear or disappear, and which pronunciation you used if the word has more than one reading. Mentioning the accent you speak helps explain a difference between dictionary pronunciation and everyday speech. Send those details through the contact form so the dictionary entry and matching behavior can be checked directly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

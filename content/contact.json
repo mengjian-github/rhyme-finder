@@ -1,0 +1,73 @@
+{
+  "title": "Contact Rhyme Finder — Report a Wrong Rhyme",
+  "description": "Write to Rhyme Finder about a wrong rhyme result, a missing word, or a privacy question. The contact form goes straight to the owner.",
+  "h1": "Contact Rhyme Finder",
+  "heroText": "The form below reaches the owner of Rhyme Finder directly. Tell us what happened and what you expected, and we will look into it.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages are about a result. If a word shows up in the perfect rhyme list when it clearly does not rhyme, or a useful rhyme is missing, include the word you searched and the rhyme you expected — for example, that a near rhyme was labelled perfect, or that a slant rhyme for a two-syllable word was missing.",
+      "items": [
+        {
+          "title": "A wrong or missing rhyme",
+          "body": "Give the searched word, the result you disagree with, and what you expected. A specific pair (\"love / dove\", or a syllable count you think is wrong) is enough to fix a dictionary entry."
+        },
+        {
+          "title": "A missing word or pronunciation",
+          "body": "Tell us the word. The built-in CMU pronouncing dictionary covers most English words, but names, slang and new coinages can be absent."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "If you have a privacy question, start with the [privacy policy](/privacy/) page, then write if it does not answer you."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "One message is enough if it carries three things: what you searched, what you saw, and what you expected. A screenshot is welcome but not required.",
+      "items": [
+        {
+          "title": "So a report can be acted on",
+          "body": "The input and the expected result. \"Night should not rhyme with month\" is actionable; \"results seem wrong\" is not."
+        },
+        {
+          "title": "When to expect a reply",
+          "body": "Reports are read regularly, usually within a few days. If your message is only a thank-you, there is no need for a reply — but they are read all the same."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "We cannot write your song, finish your poem, or do a homework assignment for you. For help finding words that rhyme, the [rhyme finder](/) itself is the fastest place to start.",
+      "items": [
+        {
+          "title": "Writing requests",
+          "body": "Requests to write verses, whole lyrics, or coursework are politely declined. A rhyming dictionary helps you find your own words; it does not supply them."
+        },
+        {
+          "title": "Legal or rights questions",
+          "body": "Terms of use are on the [terms page](/terms/). Messages about those are answered, but the terms there are the binding version."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Contact Rhyme Finder",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rhyme Finder"
+    }
+  }
+}

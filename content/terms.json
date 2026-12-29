@@ -1,0 +1,73 @@
+{
+  "title": "Terms of Use — Rhyme Finder",
+  "description": "Rhyme Finder is free and provided as is. Use the rhymes in your own work; do not redistribute the dictionary data wholesale. Plain terms, no account.",
+  "h1": "Terms of Use",
+  "heroText": "Rhyme Finder is free, needs no account, and asks little in return. These terms say what you may do with the tool and its results, in plain language.",
+  "ctas": [
+    {
+      "label": "Back to the rhyme finder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool to find rhymes for your own writing — songs, poems, verses, coursework. Everything you produce with a result is yours: rhymes are facts of pronunciation, not our property. What the terms ask is only that the site itself is not misused.",
+      "items": [
+        {
+          "title": "Using the results",
+          "body": "You may copy to clipboard, build a local shortlist, and export TXT freely, for personal and commercial writing alike. Whether a near rhyme or a perfect rhyme suits your line is your judgment."
+        },
+        {
+          "title": "Not misusing the site",
+          "body": "Do not attempt to bulk-download the bundled CMU pronouncing dictionary from this site, overload the pages with automated requests, or scrape the site's own editorial pages wholesale. The dictionary's own license is the source for its data; this site asks you not to redistribute it through this site."
+        },
+        {
+          "title": "No bots needed",
+          "body": "The tool runs in your browser at full speed for a human; there is no API and none is promised."
+        }
+      ]
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The service is provided as is. Rhyme judgments — especially slant rhyme groupings and syllable count for unusual words — can be wrong, and a result that looks odd may genuinely be an error in the dictionary data. Report what you find rather than relying on a doubtful result.",
+      "items": [
+        {
+          "title": "Reporting errors",
+          "body": "A wrong rhyme is worth a report; the [contact form](/contact/) is open for exactly that. Corrections improve the next version of the index."
+        },
+        {
+          "title": "Availability",
+          "body": "The site is offered free and without a service-level promise. It runs on the owner's own hosting and may occasionally be unavailable."
+        }
+      ]
+    },
+    {
+      "id": "ownership",
+      "title": "Ownership and third-party data",
+      "body": "The site's name, design and editorial text belong to its owner. The rhyme data comes from the CMU pronouncing dictionary, used under its own license and credited here to its authors.",
+      "items": [
+        {
+          "title": "The dictionary's license",
+          "body": "Carnegie Mellon University is not affiliated with, and does not endorse, this site; the data is used under the dictionary's permissive license. Where the data runs and what is counted is explained on the [privacy policy](/privacy/) page."
+        },
+        {
+          "title": "Cookies and data",
+          "body": "For what the site stores about you, see the [cookie page](/cookies/) and the [privacy policy](/privacy/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Terms of Use — Rhyme Finder",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rhyme Finder"
+    }
+  }
+}

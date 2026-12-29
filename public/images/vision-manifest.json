@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-28T18:23:33.617Z",
+  "assets": {
+    "/images/draft-notebook.png": {
+      "path": "/images/draft-notebook.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A person's hand writing with a pen in an open orange-covered notebook on a white desk; an orange hard hat and a green plant appear nearby.",
+      "subjectTags": [
+        "notebook",
+        "writing",
+        "hand",
+        "pen",
+        "hard hat",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-28T18:23:33.617Z",
+      "sourceEtag": "08612e0d32925ad81492a63d5fc41aed"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-28T18:23:33.617Z"
+  }
+}

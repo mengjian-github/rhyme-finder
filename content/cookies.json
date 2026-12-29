@@ -1,0 +1,50 @@
+{
+  "title": "Cookies — Rhyme Finder",
+  "description": "Rhyme Finder sets no advertising or tracking cookies. An anonymous lookup count is the only measurement. What that means, in short.",
+  "h1": "Cookies",
+  "heroText": "Rhyme Finder does not use advertising or tracking cookies. There is no sign-in, so no login cookie exists. The only measurement is one anonymous count.",
+  "ctas": [
+    {
+      "label": "Back to the rhyme finder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-set",
+      "title": "What is set on your device",
+      "body": "As a first-time visitor you may see a small notice explaining this. Practically, the site can work with cookies blocked entirely: the rhyme tool reads its bundled dictionary from the page you loaded and matches words on your device.",
+      "items": [
+        {
+          "title": "The anonymous count",
+          "body": "A total lookup count without your query or any text is the only measurement the site keeps. It is not a cookie-based profile and cannot identify you."
+        },
+        {
+          "title": "No third-party trackers",
+          "body": "No analytics script, advertising network, or social widget is loaded. What the count is and is not is detailed on the [privacy policy](/privacy/) page."
+        }
+      ]
+    },
+    {
+      "id": "clearing",
+      "title": "Clearing what is stored",
+      "body": "Your session shortlist lives only in your browser for the current visit. Closing the tab or clearing site data removes it; there is nothing on a server to clear.",
+      "items": [
+        {
+          "title": "Questions",
+          "body": "If something on your device still looks off, the [contact form](/contact/) is open. The [terms of use](/terms/) cover how the site itself is provided."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Cookies — Rhyme Finder",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rhyme Finder"
+    }
+  }
+}

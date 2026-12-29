@@ -1,0 +1,76 @@
+{
+  "title": "Privacy Policy — Rhyme Finder",
+  "description": "Rhyme Finder stores nothing you type. Rhyme searches run in your browser with a bundled dictionary, and counts are anonymous. Here is exactly what is collected.",
+  "h1": "Privacy Policy",
+  "heroText": "Rhyme Finder works without asking who you are. You do not sign in, you do not give an email address, and nothing you search is stored on a server. This page explains the small amount of data the site does collect.",
+  "ctas": [
+    {
+      "label": "Back to the rhyme finder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-counted",
+      "title": "What is counted",
+      "body": "The site keeps one anonymous counter: how many rhyme lookups happen in total, with no query, no words, and no result attached to the count. It cannot be traced to you, and it exists only to know the site is being used.",
+      "items": [
+        {
+          "title": "Not collected",
+          "body": "Your searched words, the rhyme results you see, your shortlist, your exports, your IP-based profile, and any advertising identifier are none of them recorded or sold."
+        },
+        {
+          "title": "Why the counter exists",
+          "body": "It tells the owner roughly how much the tool is used, so it can be kept fast. A count of lookups is not a record of a lookup."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works-locally",
+      "title": "Where your search happens",
+      "body": "Rhyme matching runs on your own device. The site bundles a licensed CMU pronouncing dictionary into a local index, so when you type a word, its stressed vowel through the end of the word is matched against that index in your browser. The text never leaves your device.",
+      "items": [
+        {
+          "title": "Why results appear instantly",
+          "body": "There is no round trip to a server and no request to store: the whole rhyming dictionary is already on the page you loaded."
+        },
+        {
+          "title": "Filtering also happens locally",
+          "body": "Syllable count filters and the ordering that shows common words first are computed on your device from the same local index."
+        }
+      ]
+    },
+    {
+      "id": "your-shortlist",
+      "title": "Your shortlist",
+      "body": "The words you add to your shortlist stay in your browser for the session. You can copy them to the clipboard or export them as a TXT file; neither action sends anything anywhere.",
+      "items": [
+        {
+          "title": "What a refresh does",
+          "body": "Clearing your browser data or closing the tab clears the shortlist with it. Nothing is backed up or restored later."
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If what the site collects ever changes, this page is updated first. The date below is the last revision.",
+      "items": [
+        {
+          "title": "Questions",
+          "body": "If this page does not answer your question, use the [contact form](/contact/). For how cookies and counters are handled, see the [cookie page](/cookies/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Privacy Policy — Rhyme Finder",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Rhyme Finder"
+    }
+  }
+}
