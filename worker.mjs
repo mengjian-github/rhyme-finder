@@ -202,6 +202,8 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const url = new URL(request.url);
+    if (url.pathname === "/api/_site/contact" && request.method === "POST") return handleContact(request, env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -247,3 +249,36 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+// POST /api/_site/contact — store a contact message in D1 (binding DB).
+const CONTACT_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+async function handleContact(request, env) {
+  const json = (status, body) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store" },
+    });
+  try {
+    let data;
+    try { data = await request.json(); } catch { return json(400, { error: "invalid_input" }); }
+    const name = typeof data.name === "string" ? data.name.trim() : "";
+    const email = typeof data.email === "string" ? data.email.trim() : "";
+    const message = typeof data.message === "string" ? data.message.trim() : "";
+    if (!name || name.length > 200 || !CONTACT_EMAIL.test(email) || email.length > 320 || !message || message.length > 5000) {
+      return json(400, { error: "invalid_input" });
+    }
+    if (!env.DB) return json(500, { error: "storage_unavailable" });
+    const ip = request.headers.get("CF-Connecting-IP") || "";
+    const recent = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ? AND created_at > datetime('now','-10 minutes')"
+    ).bind(ip).first();
+    if ((recent?.n ?? 0) >= 5) return json(429, { error: "rate_limited" });
+    const id = crypto.randomUUID();
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (id, name, email, message, ip) VALUES (?, ?, ?, ?, ?)"
+    ).bind(id, name, email, message, ip).run();
+    return json(200, { ok: true, id });
+  } catch {
+    return json(500, { error: "storage_error" });
+  }
+}

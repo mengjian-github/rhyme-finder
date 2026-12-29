@@ -8,17 +8,75 @@
 // How a page uses it: the page (a server component) knows its language
 // (the resolved locale's code, or siteConfig.language) and passes
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// renders `t.someKey`.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  brand: "Rhyme Finder",
+  skipToContent: "Skip to the rhyme finder",
+  navHome: "Rhyme Finder",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+
+  toolTitle: "Find rhymes",
+  toolHint: "Type any English word — no upload, no account, nothing leaves your browser.",
+  inputLabel: "Word to rhyme",
+  inputPlaceholder: "Type a word…",
+  syllableLabel: "Syllables",
+  syllableAny: "Any",
+  syllableOne: "1",
+  syllableTwo: "2",
+  syllableThree: "3",
+  syllableFourPlus: "4+",
+  findRhymes: "Find rhymes",
+  notReadyHint: "Type a word first",
+  loadingDictionary: "Loading the rhyme dictionary…",
+  sample: "Try:",
+  perfectTitle: "Perfect rhymes",
+  nearTitle: "Near rhymes",
+  perfectCaption: "Same vowel and everything after it — these rhyme exactly.",
+  nearCaption: "Same final vowel sound, a different consonant — usable as slant rhymes.",
+  endingLabel: "spoken ending",
+  syllableSuffix: "syll.",
+  noPerfect: "No perfect rhymes — the near rhymes below are your usable options.",
+  unknownWord: "That word is not in the dictionary. Check the spelling, or try a simpler form.",
+  loadingFailed: "The rhyme dictionary failed to load. Check your connection and try again.",
+  copyWord: "Copy {word}",
+  copied: "Copied",
+  copyAll: "Copy results",
+  copiedAll: "Results copied",
+  addToShortlist: "Add {word} to shortlist",
+  removeFromShortlist: "Remove {word} from shortlist",
+  inShortlist: "In shortlist",
+  shortlistTitle: "Your shortlist",
+  shortlistEmpty: "Words you add while browsing land here.",
+  shortlistClear: "Clear shortlist",
+  exportTxt: "Download .txt",
+  moreResults: "and {count} more — narrow with the syllable filter",
+  statusFound: "{perfect} perfect · {near} near",
+  statusFilter: "Showing syllables: {filter}",
+  resultsHeading: "Rhymes for {word}",
+  moreOptions: "More options",
+  // sample area
+  trySample: "Try a sample",
+  sampleLabel: "Sample word",
+  // contact form
+  formName: "Your name",
+  formEmail: "Email for the reply",
+  formMessage: "Message",
+  formMessagePlaceholder: "What did you find? A link or the word you searched helps us reproduce it.",
+  formSubmit: "Send message",
+  formSending: "Sending…",
+  formThanks: "Thanks — your message is stored. We reply by email.",
+  formFail: "That didn't go through. Check your connection and try again.",
+  formStatusInitial: "",
+  // footer
+  footerGroupsTitle: "Rhyme Finder",
+  footerPrivacyTitle: "Privacy and terms",
+  footerNote: "Rhyme Finder is an independent site run by its owner, not affiliated with or endorsed by Carnegie Mellon University; pronunciation data comes from CMUdict under its own license. Free to use with no account and no paywall, and rhymes are a writing aid provided as is.",
+  backToTool: "Back to the rhyme finder",
+  contactFormLegend: "Send a message",
+  faqTitle: "Frequently asked questions",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +86,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

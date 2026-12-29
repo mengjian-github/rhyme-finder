@@ -1,0 +1,304 @@
+"use client";
+
+import { useCallback, useMemo, useRef, useState } from "react";
+import { findRhymes, type RhymeWord } from "@/lib/rhyme-engine";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+
+type Filter = "any" | "1" | "2" | "3" | "4";
+type Status = "idle" | "working" | "result" | "error";
+
+const TRY_WORDS = ["love", "orange", "storm"];
+
+function spokenEndingLabel(word: RhymeWord): string {
+  return word.ending.replace(/\s+/g, " ").trim();
+}
+
+function endingParts(word: string): { stem: string; tail: string } {
+  const w = word.toLowerCase();
+  const m = /[aeiouy]+[^aeiouy]*$/.exec(w);
+  let start = m ? m.index : Math.max(0, w.length - 2);
+  if (w.length - start <= 1 && start > 0) {
+    const prev = /[aeiouy]+[^aeiouy]*e$/.exec(w);
+    if (prev) start = prev.index;
+  }
+  if (w.length - start < 2) start = Math.max(0, w.length - 2);
+  return { stem: word.slice(0, start), tail: word.slice(start) };
+}
+
+export default function RhymeFinder({ strings }: { strings: UiStrings }) {
+  const [word, setWord] = useState("");
+  const [filter, setFilter] = useState<Filter>("any");
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorCode, setErrorCode] = useState<string | null>(null);
+  const [perfect, setPerfect] = useState<RhymeWord[]>([]);
+  const [near, setNear] = useState<RhymeWord[]>([]);
+  const [ending, setEnding] = useState("");
+  const [searched, setSearched] = useState("");
+  const [shortlist, setShortlist] = useState<string[]>([]);
+  const [copied, setCopied] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const outputRef = useRef<HTMLDivElement>(null);
+
+  const ready = word.trim().length > 0;
+
+  const counts = useMemo(() => {
+    if (status !== "result") return null;
+    return { perfect: perfect.length, near: near.length };
+  }, [status, perfect, near]);
+
+  const run = useCallback(
+    (raw: string, f: Filter) => {
+      const w = raw.trim().toLowerCase();
+      if (!w) {
+        inputRef.current?.focus();
+        return;
+      }
+      setStatus("working");
+      setErrorCode(null);
+      findRhymes(w, f === "4" ? "4+" : f === "any" ? "any" : f)
+        .then((outcome) => {
+          if (outcome.status === "ok") {
+            setPerfect(outcome.perfect);
+            setNear(outcome.near);
+            setEnding(outcome.ending);
+            setSearched(w);
+            setStatus("result");
+            requestAnimationFrame(() => outputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+          } else {
+            setErrorCode(outcome.status === "unknown" ? "unknown-word" : "load-failed");
+            setStatus("error");
+          }
+        })
+        .catch(() => {
+          setErrorCode("load-failed");
+          setStatus("error");
+        });
+    },
+    [],
+  );
+
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    run(word, filter);
+  };
+
+  const toggleKeep = (w: string) => {
+    setShortlist((list) => (list.includes(w) ? list.filter((x) => x !== w) : [...list, w]));
+  };
+
+  const copy = async (text: string, key: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(key);
+      setTimeout(() => setCopied((c) => (c === key ? null : c)), 1600);
+    } catch {
+      setCopied(null);
+    }
+  };
+
+  const copyAll = () => {
+    const lines = [
+      formatMessage(strings.resultsHeading, { word: searched }),
+      ...perfect.map((r) => `${r.word} — perfect (${r.syllables} ${strings.syllableSuffix})`),
+      ...near.map((r) => `${r.word} — near (${r.syllables} ${strings.syllableSuffix})`),
+    ].join("\n");
+    copy(lines, "all");
+  };
+
+  const downloadTxt = () => {
+    const lines = [
+      formatMessage(strings.resultsHeading, { word: searched }),
+      "",
+      strings.perfectTitle,
+      ...perfect.map((r) => `${r.word} — ${spokenEndingLabel(r)} (${r.syllables} ${strings.syllableSuffix})`),
+      "",
+      strings.nearTitle,
+      ...near.map((r) => `${r.word} — ${spokenEndingLabel(r)} (${r.syllables} ${strings.syllableSuffix})`),
+      "",
+      "Shortlist: " + (shortlist.join(", ") || "-"),
+    ].join("\n");
+    const blob = new Blob([lines], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `rhymes-${searched.replace(/[^a-z0-9]+/g, "-") || "word"}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const shownPerfect = perfect.slice(0, 30);
+  const shownNear = near.slice(0, 30);
+
+  const renderGroup = (title: string, caption: string, rows: RhymeWord[], total: number, empty?: string) => (
+    <section className="rhyme-group">
+      <h3 className="group-title">
+        {title} <span className="group-count">({total})</span>
+      </h3>
+      <p className="group-caption">{caption}</p>
+      {rows.length === 0 ? (
+        empty ? (
+          <p className="group-empty">{empty}</p>
+        ) : null
+      ) : (
+        <ul className="word-list">
+          {rows.map((r, i) => (
+            <li className={`word-row${r.syllables > 1 ? " multi" : ""}`} key={`${r.word}-${i}`} style={{ animationDelay: `${Math.min(i * 6, 300)}ms` }}>
+              <span className="word">
+                {endingParts(r.word).stem}
+                <span className={`end${title === strings.nearTitle ? " near" : ""}`}>
+                  {endingParts(r.word).tail}
+                </span>
+              </span>
+              <span className="syll-count">
+                {r.syllables} {strings.syllableSuffix}
+              </span>
+              <button
+                type="button"
+                className={`keep${shortlist.includes(r.word) ? " kept" : ""}`}
+                aria-pressed={shortlist.includes(r.word)}
+                aria-label={shortlist.includes(r.word) ? formatMessage(strings.removeFromShortlist, { word: r.word }) : formatMessage(strings.addToShortlist, { word: r.word })}
+                onClick={() => toggleKeep(r.word)}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+      {total > rows.length && (
+        <p className="more-results">{formatMessage(strings.moreResults, { count: total - rows.length })}</p>
+      )}
+    </section>
+  );
+
+  return (
+    <div
+      className="ss-tool"
+      id="tool"
+      data-capability="rhyme-finder"
+      data-operation="tool-spec"
+      data-state={status === "idle" ? "idle" : status === "working" ? "working" : status}
+      data-error={errorCode ?? undefined}
+    >
+      <form className="tool-form" onSubmit={onSubmit}>
+        <div className="tool-fields">
+          <div className="field field-word">
+            <label htmlFor="rhyme-word">{strings.inputLabel}</label>
+            <input
+              id="rhyme-word"
+              ref={inputRef}
+              data-tool-input="word"
+              type="text"
+              className="word-input"
+              value={word}
+              placeholder={strings.inputPlaceholder}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              required
+              onChange={(e) => setWord(e.target.value)}
+            />
+            <div className="try-words">
+              <span className="try-label">{strings.sample}</span>
+              {TRY_WORDS.map((w) => (
+                <button type="button" key={w} className="try-word" data-shipsite-sample onClick={() => { setWord(w); run(w, filter); }}>
+                  {w}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="field field-syll">
+            <label htmlFor="rhyme-syll">{strings.syllableLabel}</label>
+            <select
+              id="rhyme-syll"
+              data-tool-input="syllables"
+              className="syll-select"
+              value={filter}
+              onChange={(e) => {
+                const f = e.target.value as Filter;
+                setFilter(f);
+                if (status === "result" && searched) run(searched, f);
+              }}
+            >
+              <option value="any">{strings.syllableAny}</option>
+              <option value="1">{strings.syllableOne}</option>
+              <option value="2">{strings.syllableTwo}</option>
+              <option value="3">{strings.syllableThree}</option>
+              <option value="4">{strings.syllableFourPlus}</option>
+            </select>
+          </div>
+          <div className="field field-action">
+            <button
+              type="submit"
+              className="ss-primary capability-actions-button"
+              data-jtbd-action="find-rhymes"
+              aria-disabled={!ready}
+              aria-busy={status === "working"}
+            >
+              {strings.findRhymes}
+            </button>
+          </div>
+        </div>
+        {status === "idle" && <p className="tool-hint">{strings.toolHint}</p>}
+        {status === "working" && (
+          <div className="tool-progress">
+            <p className="tool-progress-text" role="status">
+              {strings.loadingDictionary}
+            </p>
+            <div className="progress-bar" role="progressbar" aria-label={strings.loadingDictionary}>
+              <span className="progress-fill" />
+            </div>
+          </div>
+        )}
+      </form>
+
+      <div className="tool-output" ref={outputRef} data-tool-output>
+        {status === "error" && (
+          <p className="tool-error" role="alert">
+            {errorCode === "unknown-word" ? strings.unknownWord : strings.loadingFailed}
+          </p>
+        )}
+        {status === "result" && (
+          <>
+            <h2 className="results-heading">{formatMessage(strings.resultsHeading, { word: searched })}</h2>
+            <p className="results-status">
+              {counts && formatMessage(strings.statusFound, { perfect: counts.perfect, near: counts.near })}
+              {filter !== "any" && ` · ${formatMessage(strings.statusFilter, { filter: filter === "4" ? strings.syllableFourPlus : filter })}`}
+            </p>
+            <div className="result-groups">
+              {renderGroup(strings.perfectTitle, strings.perfectCaption, shownPerfect, perfect.length, perfect.length === 0 ? strings.noPerfect : undefined)}
+              {renderGroup(strings.nearTitle, strings.nearCaption, shownNear, near.length)}
+            </div>
+            <div className="shortlist-bar result-export-bar">
+              <button type="button" className="bar-btn" onClick={copyAll}>
+                {copied === "all" ? strings.copiedAll : strings.copyAll}
+              </button>
+              <button type="button" className="bar-btn" onClick={downloadTxt}>
+                {strings.exportTxt}
+              </button>
+            </div>
+            {shortlist.length > 0 && (
+              <section className="shortlist" aria-label={strings.shortlistTitle}>
+                <h3 className="group-title">{strings.shortlistTitle}</h3>
+                <ul className="shortlist-words">
+                  {shortlist.map((w) => (
+                    <li key={w}>
+                      <button type="button" className="shortlist-word" aria-label={formatMessage(strings.removeFromShortlist, { word: w })} onClick={() => toggleKeep(w)}>
+                        {w} <span aria-hidden="true">×</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <div className="shortlist-bar">
+                  <button type="button" className="bar-btn bar-btn-quiet" onClick={() => setShortlist([])}>
+                    {strings.shortlistClear}
+                  </button>
+                </div>
+              </section>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

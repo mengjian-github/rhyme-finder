@@ -6,720 +6,254 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Rhyme Finder — Free Rhyming Dictionary Online",
-    "description": "Rhyme Finder is a free rhyming dictionary by pronunciation. Find perfect and near rhymes by syllables, copy or export TXT, with no sign-up and no stored searches.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Rhyme Finder",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "566d235711a8c9f0bf746a0da465be704f8963e298732e0711d11699508ae403",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:c28aa0b465b1335b55551c728fa021085dbc594255e6a14103502291fbe35c9b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Rhyme Finder — Report a Wrong Rhyme",
-    "description": "Write to Rhyme Finder about a wrong rhyme result, a missing word, or a privacy question. The contact form goes straight to the owner.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "9b36d230068645a836cc38332ab632c010dcb464ad2126deb74a26557f7b82b4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:abec4f2dfb0b1ca274363596d22b1973c927e1721f5399a256f8f3ed51233e1e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Rhyme Finder",
-    "description": "Rhyme Finder stores nothing you type. Rhyme searches run in your browser with a bundled dictionary, and counts are anonymous. Here is exactly what is collected.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c636d8e68c6bdc903e4f41703caf110af9e1f74f30799571940c318597596347",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2b4f5bbf71d88545219ca59a309bada1fbc0e89d7c570888bbebf69e5e806bc3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use — Rhyme Finder",
-    "description": "Rhyme Finder is free and provided as is. Use the rhymes in your own work; do not redistribute the dictionary data wholesale. Plain terms, no account.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d8114ae3d42f04fffed118672fb3904f375affee9a63c209ce2dd091d3b890e4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:230119155c8ece108e6fe46acefabb4ab09a742bdcdfd4c22a4afd77ffbfd389",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies — Rhyme Finder",
-    "description": "Rhyme Finder sets no advertising or tracking cookies. An anonymous lookup count is the only measurement. What that means, in short.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies — Rhyme Finder",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "36fc393b8b03682e6271b1e50291d279488facae28a3e57602d3160e1568ebc3",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b30f8472fa3bea74ca94ceb018d7d7caf97d067612b9a3994b43fc58b8a6a1a1",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Rhyme Finder — Free Rhyming Dictionary Online",
+      "description": "Rhyme Finder is a free rhyming dictionary by pronunciation. Find perfect and near rhymes by syllables, copy or export TXT, with no sign-up and no stored searches.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Rhyme Finder",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "566d235711a8c9f0bf746a0da465be704f8963e298732e0711d11699508ae403",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:c28aa0b465b1335b55551c728fa021085dbc594255e6a14103502291fbe35c9b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Rhyme Finder — Report a Wrong Rhyme",
+      "description": "Write to Rhyme Finder about a wrong rhyme result, a missing word, or a privacy question. The contact form goes straight to the owner.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9b36d230068645a836cc38332ab632c010dcb464ad2126deb74a26557f7b82b4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:abec4f2dfb0b1ca274363596d22b1973c927e1721f5399a256f8f3ed51233e1e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Rhyme Finder",
+      "description": "Rhyme Finder stores nothing you type. Rhyme searches run in your browser with a bundled dictionary, and counts are anonymous. Here is exactly what is collected.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c636d8e68c6bdc903e4f41703caf110af9e1f74f30799571940c318597596347",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2b4f5bbf71d88545219ca59a309bada1fbc0e89d7c570888bbebf69e5e806bc3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — Rhyme Finder",
+      "description": "Rhyme Finder is free and provided as is. Use the rhymes in your own work; do not redistribute the dictionary data wholesale. Plain terms, no account.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d8114ae3d42f04fffed118672fb3904f375affee9a63c209ce2dd091d3b890e4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:230119155c8ece108e6fe46acefabb4ab09a742bdcdfd4c22a4afd77ffbfd389",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — Rhyme Finder",
+      "description": "Rhyme Finder sets no advertising or tracking cookies. An anonymous lookup count is the only measurement. What that means, in short.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies — Rhyme Finder",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "36fc393b8b03682e6271b1e50291d279488facae28a3e57602d3160e1568ebc3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b30f8472fa3bea74ca94ceb018d7d7caf97d067612b9a3994b43fc58b8a6a1a1",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    }
+  ],
   "nav": [
-  {
-    "label": "Rhyme Finder",
-    "href": "/"
-  }
-],
+    {
+      "label": "Rhyme Finder",
+      "href": "/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f2ecdc",
-  "surface": "#fffcf3",
-  "text": "#17182a",
-  "accent": "#1c46ce",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "how-it-works",
-    "perfect-vs-near",
-    "examples",
-    "limits",
-    "faq",
-    "find-rhymes-now-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.28,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1180,
-  "colors": {
     "background": "#f2ecdc",
     "surface": "#fffcf3",
     "text": "#17182a",
     "accent": "#1c46ce",
-    "secondary": "#dde3f6",
-    "gradient": {
-      "angle": 195,
-      "from": "#d8d8da",
-      "to": "#b2bad8"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "how-it-works",
+      "perfect-vs-near",
+      "examples",
+      "limits",
+      "faq",
+      "find-rhymes-now-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.28,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1180,
+    "colors": {
+      "background": "#f2ecdc",
+      "surface": "#fffcf3",
+      "text": "#17182a",
+      "accent": "#1c46ce",
+      "secondary": "#dde3f6",
+      "gradient": {
+        "angle": 195,
+        "from": "#d8d8da",
+        "to": "#b2bad8"
+      },
+      "font": "\"Figtree\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "headingFont": "\"Petrona\", Georgia, \"Times New Roman\", serif"
     },
-    "font": "\"Figtree\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
-    "headingFont": "\"Petrona\", Georgia, \"Times New Roman\", serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "prose": "",
-    "steps": "",
-    "cards": "",
-    "table": "",
-    "faq": "",
-    "form": "",
-    "media": "",
-    "actions": "",
-    "input": "Text input: warm-white #FFFCF3 fill, 2px ink #14120E border,",
-    "primary": "Primary button: 56px tall solid ultramarine #1C46CE with war"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "prose": "",
+      "steps": "",
+      "cards": "",
+      "table": "",
+      "faq": "",
+      "form": "",
+      "media": "",
+      "actions": "",
+      "input": "Text input: warm-white #FFFCF3 fill, 2px ink #14120E border,",
+      "primary": "Primary button: 56px tall solid ultramarine #1C46CE with war"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.15,
-    "textureOpacity": 0.06,
-    "motion": {
-      "duration": 0.9,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.22,0.61,0.36,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Rhymes come from sound, not spelling.",
-    "lede": "Type a word, see its ending sound marked, and take a rhyme that actually lands."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "常规左中右页眉：左端韵尾下括号印记与 Petrona 字标，Rhyme Finder 与 Contact 两链接以约 2"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.15
       },
-      {
-        "type": "stack",
-        "variant": "首屏群青场：自页眉连续铺下，包住一行题名、横贯内容宽的纸白工作台与工具正下方的白字短答；首屏不放图片、眉标、徽章或第二条",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "贴内容左缘的一行紧凑白色 Petrona 题名，无导语、无眉标、无配图",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "横贯内容宽的纸白工作台（#FFFCF3，2px 边，18px 圆角），只有一条主路：Type a word 输入框 +",
-            "capability": "rhyme-finder",
-            "motion": "结果入场时韵尾下括号自左画出、词行按 6ms 递增淡入，只播一次；不循环、不脉冲"
-          },
-          {
-            "type": "prose",
-            "variant": "工具正下方白字短答一段，行宽 62 字符，左对齐，无 heading"
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "variant": "how-it-works 对开页：左页读音步骤，右页边注格",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "左页题下导语，行宽 68 字符",
-            "source": "how-it-works"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "四条读音步骤：普通数字与正文同字号群青，标题在上、一句在下，不用零填充编号",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "两列无框题文行，12 条，行距一致，无描边无底色",
-                    "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "variant": "perfect-vs-near 账页：整幅表格在上，十五条判断在下作三列",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "行宽 68 字符，左对齐",
-            "source": "perfect-vs-near"
-          },
-          {
-            "type": "table",
-            "variant": "四列对照表：只有表头下一条 2px 墨线，偶数行浅纸底；Example pair 列的韵尾用群青下括号标出；手机重排为带",
-            "source": "perfect-vs-near",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "cards",
-            "variant": "三列无框题文行，15 条",
-            "source": "perfect-vs-near"
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "variant": "examples 对开页：左页示例表，右页导语与一张情境图版，十条用法在下作两列",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "行宽 68 字符，左对齐",
-            "source": "examples"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "table",
-                    "variant": "四列示例表：表头下一条 2px 墨线，偶数行浅纸底，数字与词形用 Petrona 时对齐；手机重排为带标签行卡",
-                    "source": "examples",
-                    "mobilePresentation": "cards"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "栏宽编辑图版：3:2 裁切，无描边无圆角，图注 13px 小字置于图下，左缘与右页对齐",
-                    "source": "examples"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "cards",
-            "variant": "两列无框题文行，10 条",
-            "source": "examples"
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "variant": "limits 边界区：整组落在深一档象牙 #E7DFC9 上，一条平涂色阶，无描边",
-        "children": [
-          {
-            "type": "prose",
-            "variant": "行宽 68 字符，左对齐",
-            "source": "limits"
-          },
-          {
-            "type": "cards",
-            "variant": "三列无框题文行，12 条",
-            "source": "limits"
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "单列问上答下折叠披露，无框无底色无分割线，问题 Petrona 20px，点击区 ≥44px"
-      },
-      {
-        "type": "actions",
-        "variant": "群青收尾带：唯一一条白色带下划线的工具动词链接 Find rhymes now，指向本页 #tool，可点区 ≥44px",
-        "label": "Find rhymes now"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.15,
+      "textureOpacity": 0.06,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.22,0.61,0.36,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "variant": "首屏即联系：群青题带上的 H1，下面紧接纸白联系表单，表单之下才展开指南",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "群青短题带上一行 Petrona 题名加一句冻结导语",
-              "label": "Contact Rhyme Finder"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "cards",
-                  "variant": "三条无框题文行，一列",
-                  "source": "what-to-write"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-to-include"
-                },
-                {
-                  "type": "cards",
-                  "variant": "两条无框题文行，一列",
-                  "source": "what-to-include"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "stack",
-          "variant": "限制区落在深一档象牙上",
-          "children": [
-            {
-              "type": "prose",
-              "source": "limits"
-            },
-            {
-              "type": "cards",
-              "variant": "两条无框题文行，一列",
-              "source": "limits"
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "群青收尾带：唯一一条白色带下划线的链接回到本页表单 #message，可点区 ≥44px",
-          "label": "Send a message"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Rhymes come from sound, not spelling.",
+      "lede": "Type a word, see its ending sound marked, and take a rhyme that actually lands."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "variant": "法律页两页对开：左页固定题名与导语，右页逐节正文与边注",
-          "children": [
-            {
-              "type": "group",
-              "span": 4,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "象牙页底墨色 Petrona 题名与一句导语，无眉标无配图",
-                  "label": "Privacy Policy"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "stack",
-                  "children": [
-                    {
-                      "type": "prose",
-                      "source": "what-is-counted"
-                    },
-                    {
-                      "type": "cards",
-                      "variant": "无框题文行，一列",
-                      "source": "what-is-counted"
-                    },
-                    {
-                      "type": "prose",
-                      "source": "how-it-works-locally"
-                    },
-                    {
-                      "type": "cards",
-                      "variant": "无框题文行，一列",
-                      "source": "how-it-works-locally"
-                    },
-                    {
-                      "type": "prose",
-                      "source": "your-shortlist"
-                    },
-                    {
-                      "type": "cards",
-                      "variant": "无框题文行，一列",
-                      "source": "your-shortlist"
-                    },
-                    {
-                      "type": "prose",
-                      "source": "changes"
-                    },
-                    {
-                      "type": "cards",
-                      "variant": "无框题文行，一列",
-                      "source": "changes"
-                    }
-                  ]
-                },
-                {
-                  "type": "actions",
-                  "variant": "本页收尾：群青带上一条带下划线的链接回到工具首页",
-                  "label": "Back to the rhyme finder"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "variant": "法律页两页对开，与隐私页同一骨架",
-          "children": [
-            {
-              "type": "group",
-              "span": 4,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "象牙页底墨色 Petrona 题名与一句导语",
-                  "label": "Terms of Use"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "stack",
-                  "children": [
-                    {
-                      "type": "prose",
-                      "source": "acceptable-use"
-                    },
-                    {
-                      "type": "cards",
-                      "variant": "无框题文行，一列",
-                      "source": "acceptable-use"
-                    },
-                    {
-                      "type": "prose",
-                      "source": "no-warranty"
-                    },
-                    {
-                      "type": "cards",
-                      "variant": "无框题文行，一列",
-                      "source": "no-warranty"
-                    },
-                    {
-                      "type": "prose",
-                      "source": "ownership"
-                    },
-                    {
-                      "type": "cards",
-                      "variant": "无框题文行，一列",
-                      "source": "ownership"
-                    }
-                  ]
-                },
-                {
-                  "type": "actions",
-                  "variant": "本页收尾：群青带上一条带下划线的链接回到工具首页",
-                  "label": "Back to the rhyme finder"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "variant": "法律页两页对开，内容较短故右页只两节",
-          "children": [
-            {
-              "type": "group",
-              "span": 4,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "象牙页底墨色 Petrona 题名与一句导语",
-                  "label": "Cookies"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "stack",
-                  "children": [
-                    {
-                      "type": "prose",
-                      "source": "what-is-set"
-                    },
-                    {
-                      "type": "cards",
-                      "variant": "无框题文行，一列",
-                      "source": "what-is-set"
-                    },
-                    {
-                      "type": "prose",
-                      "source": "clearing"
-                    },
-                    {
-                      "type": "cards",
-                      "variant": "无框题文行，一列",
-                      "source": "clearing"
-                    }
-                  ]
-                },
-                {
-                  "type": "actions",
-                  "variant": "本页收尾：群青带上一条带下划线的链接回到工具首页",
-                  "label": "Back to the rhyme finder"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -882,504 +416,987 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "首屏即联系：群青题带上的 H1，下面紧接纸白联系表单，表单之下才展开指南",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "群青短题带上一行 Petrona 题名加一句冻结导语",
+                "label": "Contact Rhyme Finder"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "三条无框题文行，一列",
+                    "source": "what-to-write"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-include"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "两条无框题文行，一列",
+                    "source": "what-to-include"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "variant": "限制区落在深一档象牙上",
+            "children": [
+              {
+                "type": "prose",
+                "source": "limits"
+              },
+              {
+                "type": "cards",
+                "variant": "两条无框题文行，一列",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "群青收尾带：唯一一条白色带下划线的链接回到本页表单 #message，可点区 ≥44px",
+            "label": "Send a message"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "法律页两页对开：左页固定题名与导语，右页逐节正文与边注",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "象牙页底墨色 Petrona 题名与一句导语，无眉标无配图",
+                    "label": "Privacy Policy"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "what-is-counted"
+                      },
+                      {
+                        "type": "cards",
+                        "variant": "无框题文行，一列",
+                        "source": "what-is-counted"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "how-it-works-locally"
+                      },
+                      {
+                        "type": "cards",
+                        "variant": "无框题文行，一列",
+                        "source": "how-it-works-locally"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "your-shortlist"
+                      },
+                      {
+                        "type": "cards",
+                        "variant": "无框题文行，一列",
+                        "source": "your-shortlist"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "changes"
+                      },
+                      {
+                        "type": "cards",
+                        "variant": "无框题文行，一列",
+                        "source": "changes"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "actions",
+                    "variant": "本页收尾：群青带上一条带下划线的链接回到工具首页",
+                    "label": "Back to the rhyme finder"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "法律页两页对开，与隐私页同一骨架",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "象牙页底墨色 Petrona 题名与一句导语",
+                    "label": "Terms of Use"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "acceptable-use"
+                      },
+                      {
+                        "type": "cards",
+                        "variant": "无框题文行，一列",
+                        "source": "acceptable-use"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "no-warranty"
+                      },
+                      {
+                        "type": "cards",
+                        "variant": "无框题文行，一列",
+                        "source": "no-warranty"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "ownership"
+                      },
+                      {
+                        "type": "cards",
+                        "variant": "无框题文行，一列",
+                        "source": "ownership"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "actions",
+                    "variant": "本页收尾：群青带上一条带下划线的链接回到工具首页",
+                    "label": "Back to the rhyme finder"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "法律页两页对开，内容较短故右页只两节",
+            "children": [
+              {
+                "type": "group",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "象牙页底墨色 Petrona 题名与一句导语",
+                    "label": "Cookies"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "stack",
+                    "children": [
+                      {
+                        "type": "prose",
+                        "source": "what-is-set"
+                      },
+                      {
+                        "type": "cards",
+                        "variant": "无框题文行，一列",
+                        "source": "what-is-set"
+                      },
+                      {
+                        "type": "prose",
+                        "source": "clearing"
+                      },
+                      {
+                        "type": "cards",
+                        "variant": "无框题文行，一列",
+                        "source": "clearing"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "actions",
+                    "variant": "本页收尾：群青带上一条带下划线的链接回到工具首页",
+                    "label": "Back to the rhyme finder"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "常规左中右页眉：左端韵尾下括号印记与 Petrona 字标，Rhyme Finder 与 Contact 两链接以约 2"
+          },
+          {
+            "type": "stack",
+            "variant": "首屏群青场：自页眉连续铺下，包住一行题名、横贯内容宽的纸白工作台与工具正下方的白字短答；首屏不放图片、眉标、徽章或第二条",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "贴内容左缘的一行紧凑白色 Petrona 题名，无导语、无眉标、无配图",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "横贯内容宽的纸白工作台（#FFFCF3，2px 边，18px 圆角），只有一条主路：Type a word 输入框 +",
+                "capability": "rhyme-finder",
+                "motion": "结果入场时韵尾下括号自左画出、词行按 6ms 递增淡入，只播一次；不循环、不脉冲"
+              },
+              {
+                "type": "prose",
+                "variant": "工具正下方白字短答一段，行宽 62 字符，左对齐，无 heading"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "variant": "how-it-works 对开页：左页读音步骤，右页边注格",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "左页题下导语，行宽 68 字符",
+                "source": "how-it-works"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "steps",
+                        "variant": "四条读音步骤：普通数字与正文同字号群青，标题在上、一句在下，不用零填充编号",
+                        "source": "how-it-works"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 6,
+                    "children": [
+                      {
+                        "type": "cards",
+                        "variant": "两列无框题文行，12 条，行距一致，无描边无底色",
+                        "source": "how-it-works"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "variant": "perfect-vs-near 账页：整幅表格在上，十五条判断在下作三列",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "行宽 68 字符，左对齐",
+                "source": "perfect-vs-near"
+              },
+              {
+                "type": "table",
+                "variant": "四列对照表：只有表头下一条 2px 墨线，偶数行浅纸底；Example pair 列的韵尾用群青下括号标出；手机重排为带",
+                "source": "perfect-vs-near",
+                "mobilePresentation": "cards"
+              },
+              {
+                "type": "cards",
+                "variant": "三列无框题文行，15 条",
+                "source": "perfect-vs-near"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "variant": "examples 对开页：左页示例表，右页导语与一张情境图版，十条用法在下作两列",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "行宽 68 字符，左对齐",
+                "source": "examples"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "group",
+                    "span": 7,
+                    "children": [
+                      {
+                        "type": "table",
+                        "variant": "四列示例表：表头下一条 2px 墨线，偶数行浅纸底，数字与词形用 Petrona 时对齐；手机重排为带标签行卡",
+                        "source": "examples",
+                        "mobilePresentation": "cards"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "span": 5,
+                    "children": [
+                      {
+                        "type": "media",
+                        "variant": "栏宽编辑图版：3:2 裁切，无描边无圆角，图注 13px 小字置于图下，左缘与右页对齐",
+                        "source": "examples"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "cards",
+                "variant": "两列无框题文行，10 条",
+                "source": "examples"
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "variant": "limits 边界区：整组落在深一档象牙 #E7DFC9 上，一条平涂色阶，无描边",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "行宽 68 字符，左对齐",
+                "source": "limits"
+              },
+              {
+                "type": "cards",
+                "variant": "三列无框题文行，12 条",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "单列问上答下折叠披露，无框无底色无分割线，问题 Petrona 20px，点击区 ≥44px"
+          },
+          {
+            "type": "actions",
+            "variant": "群青收尾带：唯一一条白色带下划线的工具动词链接 Find rhymes now，指向本页 #tool，可点区 ≥44px",
+            "label": "Find rhymes now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "rhyme-finder",
-    "title": "Pronunciation rhyme finder",
-    "jtbd": "Type an English word: lowercase it, strip surrounding punctuation and whitespace, look it up in the bundled CMU US English pronouncing dictionary inside the browser, and take each pronunciation's final stressed vowel through the end of the",
-    "inputs": [
-      {
-        "id": "word",
-        "kind": "text",
-        "label": "Type a word",
-        "placeholder": "Type a word, then press Enter",
-        "required": true
+    {
+      "id": "rhyme-finder",
+      "title": "Pronunciation rhyme finder",
+      "jtbd": "Type an English word: lowercase it, strip surrounding punctuation and whitespace, look it up in the bundled CMU US English pronouncing dictionary inside the browser, and take each pronunciation's final stressed vowel through the end of the",
+      "inputs": [
+        {
+          "id": "word",
+          "kind": "text",
+          "label": "Type a word",
+          "placeholder": "Type a word, then press Enter",
+          "required": true
+        },
+        {
+          "id": "syllables",
+          "kind": "select",
+          "label": "Syllable count",
+          "options": [
+            {
+              "value": "any",
+              "label": "Any syllables"
+            },
+            {
+              "value": "1",
+              "label": "1 syllable"
+            },
+            {
+              "value": "2",
+              "label": "2 syllables"
+            },
+            {
+              "value": "3",
+              "label": "3 syllables"
+            },
+            {
+              "value": "4",
+              "label": "4 or more"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Perfect and near rhymes",
+        "description": "Two labelled groups (Perfect rhymes, Near rhymes) of words with syllable counts, common words first, each word's rhyme ending underlined, plus the counts left after the syllable filter and a status se"
       },
-      {
-        "id": "syllables",
-        "kind": "select",
-        "label": "Syllable count",
-        "options": [
-          {
-            "value": "any",
-            "label": "Any syllables"
+      "acceptance": [
+        {
+          "id": "love-perfect-not-move",
+          "given": {
+            "word": "love",
+            "syllables": "any"
           },
-          {
-            "value": "1",
-            "label": "1 syllable"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "above"
+            },
+            {
+              "kind": "contains",
+              "value": "glove"
+            },
+            {
+              "kind": "contains",
+              "value": "dove"
+            },
+            {
+              "kind": "not-contains",
+              "value": "move"
+            }
+          ]
+        },
+        {
+          "id": "time-family",
+          "given": {
+            "word": "time",
+            "syllables": "any"
           },
-          {
-            "value": "2",
-            "label": "2 syllables"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "rhyme"
+            },
+            {
+              "kind": "contains",
+              "value": "climb"
+            },
+            {
+              "kind": "contains",
+              "value": "dime"
+            },
+            {
+              "kind": "contains",
+              "value": "line"
+            },
+            {
+              "kind": "not-contains",
+              "value": "team"
+            }
+          ]
+        },
+        {
+          "id": "night-family",
+          "given": {
+            "word": "night",
+            "syllables": "any"
           },
-          {
-            "value": "3",
-            "label": "3 syllables"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "light"
+            },
+            {
+              "kind": "contains",
+              "value": "write"
+            },
+            {
+              "kind": "contains",
+              "value": "sight"
+            },
+            {
+              "kind": "contains",
+              "value": "life"
+            },
+            {
+              "kind": "not-contains",
+              "value": "month"
+            }
+          ]
+        },
+        {
+          "id": "one-syllable-filter",
+          "given": {
+            "word": "love",
+            "syllables": "1"
           },
-          {
-            "value": "4",
-            "label": "4 or more"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "glove"
+            },
+            {
+              "kind": "contains",
+              "value": "dove"
+            },
+            {
+              "kind": "not-contains",
+              "value": "above"
+            }
+          ]
+        },
+        {
+          "id": "unknown-word",
+          "given": {
+            "word": "zzqxv",
+            "syllables": "any"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not in the dictionary"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The pronouncing dictionary index is bundled with the page and every lookup runs inside the browser; the typed word never leaves the device, nothing is posted to a server, and shortlist items live in t"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "dataset-query"
     ],
-    "output": {
-      "label": "Perfect and near rhymes",
-      "description": "Two labelled groups (Perfect rhymes, Near rhymes) of words with syllable counts, common words first, each word's rhyme ending underlined, plus the counts left after the syllable filter and a status se"
-    },
-    "acceptance": [
-      {
-        "id": "love-perfect-not-move",
-        "given": {
-          "word": "love",
-          "syllables": "any"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "above"
-          },
-          {
-            "kind": "contains",
-            "value": "glove"
-          },
-          {
-            "kind": "contains",
-            "value": "dove"
-          },
-          {
-            "kind": "not-contains",
-            "value": "move"
-          }
-        ]
-      },
-      {
-        "id": "time-family",
-        "given": {
-          "word": "time",
-          "syllables": "any"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "rhyme"
-          },
-          {
-            "kind": "contains",
-            "value": "climb"
-          },
-          {
-            "kind": "contains",
-            "value": "dime"
-          },
-          {
-            "kind": "contains",
-            "value": "line"
-          },
-          {
-            "kind": "not-contains",
-            "value": "team"
-          }
-        ]
-      },
-      {
-        "id": "night-family",
-        "given": {
-          "word": "night",
-          "syllables": "any"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "light"
-          },
-          {
-            "kind": "contains",
-            "value": "write"
-          },
-          {
-            "kind": "contains",
-            "value": "sight"
-          },
-          {
-            "kind": "contains",
-            "value": "life"
-          },
-          {
-            "kind": "not-contains",
-            "value": "month"
-          }
-        ]
-      },
-      {
-        "id": "one-syllable-filter",
-        "given": {
-          "word": "love",
-          "syllables": "1"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "glove"
-          },
-          {
-            "kind": "contains",
-            "value": "dove"
-          },
-          {
-            "kind": "not-contains",
-            "value": "above"
-          }
-        ]
-      },
-      {
-        "id": "unknown-word",
-        "given": {
-          "word": "zzqxv",
-          "syllables": "any"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "not in the dictionary"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The pronouncing dictionary index is bundled with the page and every lookup runs inside the browser; the typed word never leaves the device, nothing is posted to a server, and shortlist items live in t"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["dataset-query"],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "f1a0cb5b1f7ab18470db4d383d4d902eb786f19e764e85dd3eb3c04e4cbefa7b",
   "assetPlan": [
-  {
-    "path": "/images/draft-notebook.png",
-    "subject": "A writer's hand finishing a handwritten line in an open notebook with a pen",
-    "purpose": "",
-    "alt": "A hand holding a pen over an open notebook, writing the last word of a handwritten line.",
-    "source": "https://images.pexels.com/photos/5583621/pexels-photo-5583621.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-white-notebook-5583621/",
-    "license": "pexels-license",
-    "attribution": "Thirdman via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "examples",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "",
-    "shape": "",
-    "caption": "A handwritten line being finished in an open notebook, the pen still on the page."
-  },
-  {
-    "path": "/images/entities/perfect-light-night.svg",
-    "subject": "Perfect rhyme",
-    "purpose": "",
-    "alt": "Perfect rhyme",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "perfect-light-night",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/perfect-through-blue.svg",
-    "subject": "Perfect rhyme",
-    "purpose": "",
-    "alt": "Perfect rhyme",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "perfect-through-blue",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/near-time-line.svg",
-    "subject": "Near rhyme",
-    "purpose": "",
-    "alt": "Near rhyme",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "near-time-line",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/near-love-enough.svg",
-    "subject": "Near rhyme",
-    "purpose": "",
-    "alt": "Near rhyme",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "near-love-enough",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/family-love.svg",
-    "subject": "love",
-    "purpose": "",
-    "alt": "love",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "family-love",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/family-time.svg",
-    "subject": "time",
-    "purpose": "",
-    "alt": "time",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "family-time",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/family-night.svg",
-    "subject": "night",
-    "purpose": "",
-    "alt": "night",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "family-night",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/family-blue.svg",
-    "subject": "blue",
-    "purpose": "",
-    "alt": "blue",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "family-blue",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/family-cat.svg",
-    "subject": "cat",
-    "purpose": "",
-    "alt": "cat",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "family-cat",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/family-motion.svg",
-    "subject": "motion",
-    "purpose": "",
-    "alt": "motion",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "family-motion",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/family-heaven.svg",
-    "subject": "heaven",
-    "purpose": "",
-    "alt": "heaven",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "family-heaven",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/family-marriage.svg",
-    "subject": "marriage",
-    "purpose": "",
-    "alt": "marriage",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "family-marriage",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/family-flow.svg",
-    "subject": "flow",
-    "purpose": "",
-    "alt": "flow",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "family-flow",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/family-stay.svg",
-    "subject": "stay",
-    "purpose": "",
-    "alt": "stay",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "family-stay",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/draft-notebook.png",
+      "subject": "A writer's hand finishing a handwritten line in an open notebook with a pen",
+      "purpose": "",
+      "alt": "A hand holding a pen over an open notebook, writing the last word of a handwritten line.",
+      "source": "https://images.pexels.com/photos/5583621/pexels-photo-5583621.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-white-notebook-5583621/",
+      "license": "pexels-license",
+      "attribution": "Thirdman via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "examples",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "A handwritten line being finished in an open notebook, the pen still on the page."
+    },
+    {
+      "path": "/images/entities/perfect-light-night.svg",
+      "subject": "Perfect rhyme",
+      "purpose": "",
+      "alt": "Perfect rhyme",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "perfect-light-night",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/perfect-through-blue.svg",
+      "subject": "Perfect rhyme",
+      "purpose": "",
+      "alt": "Perfect rhyme",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "perfect-through-blue",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/near-time-line.svg",
+      "subject": "Near rhyme",
+      "purpose": "",
+      "alt": "Near rhyme",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "near-time-line",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/near-love-enough.svg",
+      "subject": "Near rhyme",
+      "purpose": "",
+      "alt": "Near rhyme",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "near-love-enough",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/family-love.svg",
+      "subject": "love",
+      "purpose": "",
+      "alt": "love",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "family-love",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/family-time.svg",
+      "subject": "time",
+      "purpose": "",
+      "alt": "time",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "family-time",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/family-night.svg",
+      "subject": "night",
+      "purpose": "",
+      "alt": "night",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "family-night",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/family-blue.svg",
+      "subject": "blue",
+      "purpose": "",
+      "alt": "blue",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "family-blue",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/family-cat.svg",
+      "subject": "cat",
+      "purpose": "",
+      "alt": "cat",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "family-cat",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/family-motion.svg",
+      "subject": "motion",
+      "purpose": "",
+      "alt": "motion",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "family-motion",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/family-heaven.svg",
+      "subject": "heaven",
+      "purpose": "",
+      "alt": "heaven",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "family-heaven",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/family-marriage.svg",
+      "subject": "marriage",
+      "purpose": "",
+      "alt": "marriage",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "family-marriage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/family-flow.svg",
+      "subject": "flow",
+      "purpose": "",
+      "alt": "flow",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "family-flow",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/family-stay.svg",
+      "subject": "stay",
+      "purpose": "",
+      "alt": "stay",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "family-stay",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F2ECDC;--surface:#FFFCF3;--surface-alt:#E7DFC9;--text:#17182A;--muted:#4A4B5C;--accent:#1C46CE;--on-accent:#FFFCF3;--accent-wash:#DDE3F6;--line:#CFC5AB;--err:#A3251C;--radius:9px;--radius-card:18px}\nhtml{background:var(--background)}\nbody{color:var(--text);font-family:\"Figtree\",system-ui,-apple-system,\"Segoe UI\",sans-serif;font-size:17px;line-height:1.65;text-wrap:pretty}\nh1,h2,h3,.brand-name,.word,.query-word,.group-title{font-family:\"Petrona\",Georgia,\"Times New Roman\",serif;font-weight:600;letter-spacing:-0.01em;text-wrap:balance}\nh1{font-size:clamp(2rem,3.1vw,2.875rem);line-height:1.06}\nh2{font-size:1.7rem;line-height:1.15}\nh3{font-size:1.0625rem;line-height:1.3}\n.ss-header{background:var(--accent);color:var(--on-accent)}\n.ss-nav a{color:var(--on-accent);text-decoration:none}\n.ss-nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}\n.ss-hero{background:var(--accent);color:var(--on-accent)}\n.ss-hero-intro p{color:#EDEFFA}\n.ss-tool{background:var(--surface);color:var(--text);border:2px solid #C9BFA4;border-radius:var(--radius-card)}\n.word-input{min-height:56px;font:500 1.25rem \"Figtree\",sans-serif;color:var(--text);background:var(--surface);border:2px solid #2B2C3E;border-radius:var(--radius);padding:0 16px}\n.word-input::placeholder{color:#6B6C7D}\n.word-input:hover{border-color:var(--accent)}\n.word-input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}\n.ss-primary{min-height:56px;padding:0 26px;border:2px solid var(--accent);border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font:600 1.0625rem \"Figtree\",sans-serif;cursor:pointer;transition:background-color .12s ease,transform .08s ease}\n.ss-primary:hover{background:#1638AC;border-color:#1638AC}\n.ss-primary:active{background:#12308F;border-color:#12308F;transform:translateY(1px)}\n.ss-primary:focus-visible{outline:3px solid var(--on-accent);outline-offset:3px}\n.ss-primary[aria-disabled=\"true\"]{background:#D7DEEF;border-color:#D7DEEF;color:#4A4B5C}\n.try-word{min-height:44px;border:0;background:none;color:var(--accent);font:600 0.9375rem \"Figtree\",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}\n.try-word:hover{color:#12308F}\n.try-word:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.syll{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid #B9C1DA;border-radius:8px;background:var(--surface);color:var(--text);font:500 0.9375rem \"Figtree\",sans-serif;cursor:pointer}\n.syll:hover{border-color:var(--accent)}\n.syll:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.syll.is-on{background:var(--accent-wash);border-color:var(--accent);color:#12308F;font-weight:600}\n.word-row{display:flex;align-items:center;gap:6px;border-radius:8px;padding:0 6px}\n.word-row:hover{background:var(--accent-wash)}\n.word{min-height:44px;padding:4px 2px;border:0;background:none;font-family:\"Petrona\",Georgia,serif;font-weight:600;font-size:1.1875rem;color:var(--text);cursor:pointer}\n.word:hover{color:var(--accent)}\n.word:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.end{position:relative;display:inline-block;padding:0 1px 5px}\n.end::after{content:\"\";position:absolute;left:-1px;right:-1px;bottom:0;height:7px;border:3px solid var(--accent);border-top:0;border-radius:0 0 3px 3px}\n.near .end::after{border-width:2px;border-style:dashed;border-top:0}\n.syll-count{margin-left:auto;font-size:0.875rem;color:var(--muted);font-variant-numeric:tabular-nums}\n.keep{min-width:44px;min-height:44px;border:0;background:none;border-radius:8px;color:var(--muted);font-size:1.25rem;line-height:1;cursor:pointer}\n.keep::before{content:\"+\"}\n.keep[aria-pressed=\"true\"]::before{content:\"✓\"}\n.keep:hover{background:var(--accent-wash);color:var(--accent)}\n.keep:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.shortlist-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface-alt);border-radius:10px;padding:12px 14px}\n.bar-btn{min-height:44px;padding:0 14px;border:2px solid var(--text);border-radius:var(--radius);background:var(--surface);color:var(--text);font:600 0.9375rem \"Figtree\",sans-serif;cursor:pointer}\n.bar-btn:hover{background:var(--surface-alt)}\n.bar-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.bar-link{min-height:44px;border:0;background:none;color:var(--muted);font:500 0.9375rem \"Figtree\",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}\n.bar-link:hover{color:var(--accent)}\n.table thead th{border-bottom:2px solid var(--text)}\n.table tbody tr:nth-child(even){background:#F7F2E4}\n.ss-section + .ss-section{background:var(--background)}\n@media (prefers-reduced-motion: reduce){.ss-primary,.ss-word,.word-row{transition:none;animation:none}}",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "rhyme-finder"
+    "executableCapabilityIds": [
+      "rhyme-finder"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Petrona:wght@400;500;600;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Petrona:wght@400;700&display=swap"],
   "ogImage": "/images/draft-notebook.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Rhyme Finder",
-    "links": [
-      {
-        "label": "Rhyme Finder",
-        "href": "/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Privacy and terms",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Rhyme Finder",
+      "links": [
+        {
+          "label": "Rhyme Finder",
+          "href": "/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Privacy and terms",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "Rhyme Finder is an independent site run by its owner, not affiliated with or endorsed by Carnegie Mellon University; pronunciation data comes from CMUdict under its own license. Free to use with no account and no paywall, and rhymes are a writing aid provided as is."
 }
