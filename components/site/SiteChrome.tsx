@@ -9,7 +9,10 @@ import MobileNav, { type NavLink } from "./MobileNav";
 type ChromeStrings = ReturnType<typeof uiStringsFor>;
 
 function navLinks(config: SiteConfig, strings: ChromeStrings): NavLink[] {
-  const links: NavLink[] = config.nav.map((n) => ({ label: n.label, href: n.href }));
+  // The brand already links home; a nav entry repeating it is a duplicate action.
+  const links: NavLink[] = config.nav
+    .map((n) => ({ label: n.label, href: n.href }))
+    .filter((l) => l.href !== "/");
   if (!links.some((l) => l.href === "/contact/")) {
     const contact =
       config.footerGroups?.flatMap((g) => g.links).find((l) => l.href === "/contact/");
