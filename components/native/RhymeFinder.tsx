@@ -35,11 +35,10 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
   const [ending, setEnding] = useState("");
   const [searched, setSearched] = useState("");
   const [shortlist, setShortlist] = useState<string[]>([]);
+  const [pickMode, setPickMode] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const outputRef = useRef<HTMLDivElement>(null);
-
-  const ready = word.trim().length > 0;
 
   const counts = useMemo(() => {
     if (status !== "result") return null;
@@ -154,13 +153,15 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
               <span className="syll-count">
                 {r.syllables} {strings.syllableSuffix}
               </span>
-              <button
-                type="button"
-                className={`keep${shortlist.includes(r.word) ? " kept" : ""}`}
-                aria-pressed={shortlist.includes(r.word)}
-                aria-label={shortlist.includes(r.word) ? formatMessage(strings.removeFromShortlist, { word: r.word }) : formatMessage(strings.addToShortlist, { word: r.word })}
-                onClick={() => toggleKeep(r.word)}
-              />
+              {pickMode && (
+                <button
+                  type="button"
+                  className={`keep${shortlist.includes(r.word) ? " kept" : ""}`}
+                  aria-pressed={shortlist.includes(r.word)}
+                  aria-label={shortlist.includes(r.word) ? formatMessage(strings.removeFromShortlist, { word: r.word }) : formatMessage(strings.addToShortlist, { word: r.word })}
+                  onClick={() => toggleKeep(r.word)}
+                />
+              )}
             </li>
           ))}
         </ul>
@@ -232,7 +233,6 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
               type="submit"
               className="ss-primary capability-actions-button"
               data-jtbd-action="find-rhymes"
-              aria-disabled={!ready}
               aria-busy={status === "working"}
             >
               {strings.findRhymes}
@@ -270,6 +270,9 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
               {renderGroup(strings.nearTitle, strings.nearCaption, shownNear, near.length)}
             </div>
             <div className="shortlist-bar result-export-bar">
+              <button type="button" className="bar-btn" aria-expanded={pickMode} onClick={() => setPickMode((v) => !v)}>
+                {pickMode ? strings.donePicking : strings.pickShortlist}
+              </button>
               <button type="button" className="bar-btn" onClick={copyAll}>
                 {copied === "all" ? strings.copiedAll : strings.copyAll}
               </button>

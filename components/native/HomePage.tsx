@@ -1,10 +1,81 @@
 import { loadPageContent } from "@/lib/content-loader";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { uiStringsFor, formatMessage } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { SiteEvents } from "@/components/SiteEvents";
-import { renderSection, renderInline } from "@/components/site/DocBody";
+import { renderInline } from "@/components/site/DocBody";
 import { siteConfig } from "@/lib/site-config";
 import RhymeFinder from "@/components/native/RhymeFinder";
+
+type HomeSection = Awaited<ReturnType<typeof loadPageContent>>["sections"][number];
+
+function renderTable(s: HomeSection) {
+  if (!s.table) return null;
+  return (
+    <div className="ss-scroll doc-table-wrap">
+      <table className="doc-table">
+        <caption className="sr-only">{s.table.caption ?? s.title}</caption>
+        <thead>
+          <tr>
+            {s.table.columns.map((c) => (
+              <th key={c} scope="col">{c}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {s.table.rows.map((row, i) => (
+            <tr key={i}>
+              {row.cells.map((cell, j) =>
+                j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{renderInline(cell)}</td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function renderHomeSection(s: HomeSection, t: ReturnType<typeof uiStringsFor>) {
+  const hasDepth = (s.steps && s.steps.length > 0) || (s.items && s.items.length > 0);
+  return (
+    <section key={s.id} id={s.id} className="doc-section">
+      <h2>{s.title}</h2>
+      <p className="doc-body-text">{renderInline(s.body)}</p>
+      {renderTable(s)}
+      {s.steps && s.steps.length > 0 && (
+        <details className="doc-depth">
+          <summary>{formatMessage(t.stepsDetails, { count: s.steps.length })}</summary>
+          <ol className="doc-steps">
+            {s.steps.map((st) => (
+              <li key={st.title}>
+                <strong className="doc-item-title">{st.title}</strong>
+                <p>{renderInline(st.body)}</p>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+      {s.items && s.items.length > 0 && (
+        <details className="doc-depth">
+          <summary>{formatMessage(t.notesDetails, { count: s.items.length })}</summary>
+          <ul className="doc-items">
+            {s.items.map((it) => (
+              <li key={it.title}>
+                <strong className="doc-item-title">{it.title}</strong>
+                <p>{renderInline(it.body)}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {hasDepth && (
+        <p className="doc-section-link">
+          <a href="#faq">{t.faqTitle}</a>
+        </p>
+      )}
+    </section>
+  );
+}
 
 export default async function HomePage() {
   const content = await loadPageContent("home");
@@ -23,22 +94,22 @@ export default async function HomePage() {
             <div className="home-tool">
               <RhymeFinder strings={t} />
             </div>
-            <p className="home-answer">{renderCopy(content.heroText)}</p>
+            <p className="home-answer">{renderInline(content.heroText)}</p>
           </div>
         </section>
         <div className="home-body">
-          {content.sections.map((s) => renderSection(s))}
+          {content.sections.map((s) => renderHomeSection(s, t))}
           {content.faq && content.faq.length > 0 && (
             <section className="doc-section doc-faq" id="faq">
               <h2>{t.faqTitle}</h2>
-              <dl className="doc-faq-list">
+              <div className="doc-faq-list">
                 {content.faq.map((f) => (
-                  <div key={f.question} className="doc-faq-item">
-                    <dt>{f.question}</dt>
-                    <dd>{renderInline(f.answer)}</dd>
-                  </div>
+                  <details key={f.question} className="doc-faq-item">
+                    <summary>{f.question}</summary>
+                    <p>{renderInline(f.answer)}</p>
+                  </details>
                 ))}
-              </dl>
+              </div>
             </section>
           )}
           <p className="doc-back">
@@ -49,26 +120,4 @@ export default async function HomePage() {
       <SiteFooter config={siteConfig} />
     </div>
   );
-}
-
-function renderInlineAnswer(text: string) {
-  return text;
-}
-
-
-function renderCopy(value: string) {
-  const text = String(value ?? "");
-  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
-  return chunks.map((chunk, index) => {
-    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
-    if (bold) return <strong key={index}>{bold[1]}</strong>;
-    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
-    if (!link) return chunk;
-    const label = link[1];
-    const href = link[2];
-    if (href.startsWith("https://")) {
-      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
-    }
-    return <a key={index} href={href} data-prose-link="">{label}</a>;
-  });
 }
