@@ -154,12 +154,27 @@
       "copyContractRef": "copy:b30f8472fa3bea74ca94ceb018d7d7caf97d067612b9a3994b43fc58b8a6a1a1",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/how-to-rhyme/",
+      "contentKey": "how-to-rhyme",
+      "role": "guide",
+      "title": "How to Rhyme: Where Rhymes Go and How to Find Them",
+      "description": "A step-by-step guide to rhyming in English: find the stressed vowel, pick perfect or near rhymes, place them in rhyme schemes, with tool-tested examples.",
+      "index": true,
+      "navLabel": "How to Rhyme",
+      "lastModified": "2026-12-29",
+      "canonical": "/how-to-rhyme/"
     }
   ],
   "nav": [
     {
       "label": "Rhyme Finder",
       "href": "/"
+    },
+    {
+      "label": "How to Rhyme",
+      "href": "/how-to-rhyme/"
     }
   ],
   "navGroups": [],
@@ -1372,6 +1387,10 @@
         {
           "label": "Rhyme Finder",
           "href": "/"
+        },
+        {
+          "label": "How to Rhyme",
+          "href": "/how-to-rhyme/"
         },
         {
           "label": "Contact",

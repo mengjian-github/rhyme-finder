@@ -1,0 +1,164 @@
+{
+  "title": "How to Rhyme: Where Rhymes Go and How to Find Them",
+  "description": "A step-by-step guide to rhyming in English: find the stressed vowel, pick perfect or near rhymes, place them in rhyme schemes, with tool-tested examples.",
+  "h1": "How to Rhyme in English",
+  "heroText": "A rhyme matches sound, not spelling. Say the word aloud, find the last vowel you stress, and keep everything from that vowel to the end of the word: that ending is what has to match. love ends in an uh sound plus v, and dove ends the same way, so they rhyme; move ends in an oo sound plus v, so it does not, however alike the letters look. Put two matching words at the ends of two lines and the lines rhyme. Everything below is how to do that on purpose: find the stressed vowel, choose between a perfect and a near rhyme, set the pair into a scheme, and check the result in the finder.",
+  "ctas": [
+    {
+      "label": "Open the rhyme finder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "try-it-now",
+      "title": "Try it now",
+      "body": "The finder is on the home page: one box, one Enter key, and results grouped by how closely the words rhyme. [Open the rhyme finder](/) and put a word of your own in the box — love is a good first try, because the answer shows the difference between a sound match and a spelling match. The dictionary is bundled with the page and the lookup runs on your device, so what you get back is a plain list of words you can read, copy and keep writing from.",
+      "items": [
+        {
+          "title": "What the groups mean",
+          "body": "Perfect rhymes share the whole ending from the stressed vowel onward. Near rhymes share only part of it, and they sit in their own group so you can decide how loose a line can be."
+        },
+        {
+          "title": "The syllable filter",
+          "body": "Results can be narrowed to a chosen number of syllables. Use it when a line already has a fixed beat and only a word of a certain length will fit."
+        }
+      ]
+    },
+    {
+      "id": "sound-endings",
+      "title": "Perfect, near and longer endings",
+      "body": "Every rhyme has a sound ending: the stretch of the word that begins at its last stressed vowel and runs to the end. Everything before that vowel is free, which is why words that look nothing alike can still rhyme. In a one-syllable word the ending is the whole word, so short words are the easiest place to learn the habit.",
+      "items": [
+        {
+          "title": "Find the last stressed vowel",
+          "body": "Say the word slowly and listen for the beat. In allow the stress falls on the second syllable, so the rhyme ending starts there, on the ow sound, and the first syllable plays no part in the match. Two words rhyme when their endings match and their stresses sit in comparable places."
+        },
+        {
+          "title": "Perfect rhyme",
+          "body": "A perfect rhyme repeats the entire ending: the same stressed vowel and the same consonants after it, all the way to the end of the word. night and light, cat and hat, blue and through are perfect pairs."
+        },
+        {
+          "title": "Near or slant rhyme",
+          "body": "A near rhyme, also called a slant rhyme, matches only part of the ending — the vowel with a different consonant after it, or the consonants with a different vowel. Reach for it when a perfect rhyme would bend the meaning of the line, or when you want a looser, more modern sound. Keeping the two kinds apart lets you choose the closeness a line needs instead of accepting whatever turns up."
+        },
+        {
+          "title": "Multisyllabic endings",
+          "body": "In longer words the match runs from the stressed syllable onward and can cover several syllables. motion and ocean share everything from their stressed vowel to the end, which makes them a strong multisyllabic pair — the kind of rhyme that carries a whole line rather than only its last beat."
+        },
+        {
+          "title": "Words with more than one pronunciation",
+          "body": "Some words are recorded in more than one way, and each recording is treated as its own pronunciation. dove is one of them, so a search for it can draw on both endings. If a result surprises you, say the pair aloud and keep the pronunciation your line actually uses."
+        }
+      ]
+    },
+    {
+      "id": "where-rhymes-go",
+      "title": "Where rhymes go",
+      "body": "Rhyming words normally sit at the ends of lines, on a beat the reader already expects. The scheme is simply the pattern of which line endings match which, and once you pick a scheme you know how many end words you have to find. The pairs below are the same verified ones used everywhere on this page, set into three of the commonest patterns.",
+      "items": [
+        {
+          "title": "Couplets",
+          "body": "Two lines in a row rhyme, then the next two, and so on. The rhyme lands twice in quick succession, which is why couplets feel settled and closing. The lamp burned down and left me in the night, / so I sat up and wrote by candle light."
+        },
+        {
+          "title": "Alternating lines",
+          "body": "The first line rhymes with the third and the second with the fourth, so the sound of each ending returns after one line of waiting. This pattern suits verse that moves forward without stopping at every pair. The river kept its cold and blue, / the street was empty, late at night, / the rain came down and pushed me through, / and met me with a streetlamp's light."
+        },
+        {
+          "title": "Ballad",
+          "body": "A ballad stanza rhymes only its second and fourth lines, leaving the first and third free to carry the story. It reads as song, and the single rhyme gives the stanza its pull. I left my home at early light, / the road was long and steep, / I walked until the end of night, / and reached the town to sleep."
+        },
+        {
+          "title": "Where the word sits inside the line",
+          "body": "Put the rhyming word last, on a stressed beat, with the natural order of the sentence intact. A rhyme that arrives only because the line has been twisted to reach it will sound like an argument rather than an ending."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A four-line verse, built step by step",
+      "body": "Here is the whole job done once, from a blank page to four finished lines. Every end word below was checked in the finder; none of it is a guess about what a tool might return.",
+      "items": [
+        {
+          "title": "1. Choose the end word from the meaning",
+          "body": "Start with what the line is about, not with a rhyme. The verse is about walking home late, so the first line should end on night: one syllable, easy to hear, and it leaves room for the rest of the line."
+        },
+        {
+          "title": "2. Run it in the finder",
+          "body": "Type night into the box on the [home page](/). The perfect group answers with light among its results, and that is the pairing this verse uses. Run it yourself and read the whole list before you choose."
+        },
+        {
+          "title": "3. Narrow by syllable count",
+          "body": "A walking verse wants short lines, so set the syllable filter to one syllable. Longer candidates drop away and what remains can actually fit the beat you are writing to."
+        },
+        {
+          "title": "4. Pick what fits meaning and rhythm",
+          "body": "light works because a lamp is a light; a candidate that rhymes but has nothing to do with the line would force the rest of the verse to explain it. Say the pair aloud — night, light — and listen for the beat. Both carry one stress, so the line will not stumble on its ending."
+        },
+        {
+          "title": "5. Finish the remaining lines",
+          "body": "An alternating scheme needs a second pair for lines two and four. Blue returns through, again one syllable each. Write the middle of each line so that it earns its ending, rather than writing the ending first and padding backwards."
+        },
+        {
+          "title": "6. The finished verse",
+          "body": "I walked the river road at night, / the water kept its cold and blue, / a streetlamp gave me borrowed light, / and let the rain come falling through."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Common mistakes and how to fix them",
+      "body": "Most bad rhymes come from reading with the eyes instead of the ears, or from forcing a word into a line it does not belong in. Both are easy to catch once you know what to listen for.",
+      "items": [
+        {
+          "title": "Forcing a spelling rhyme",
+          "body": "Some pairs look like rhymes and are not: the letters line up and the sounds do not. Say the pair aloud and compare the endings from the stressed vowel onward. If those endings differ, the words do not rhyme, which is the reason the finder matches on pronunciation rather than on letters."
+        },
+        {
+          "title": "Matching on the wrong stress",
+          "body": "Two words can share sounds and still fail because the stress sits in different places. Check the beat before you check the spelling. A word that stresses early will land as a stumble at the end of a line, however well its last letters match."
+        },
+        {
+          "title": "Ignoring another pronunciation",
+          "body": "When a word has more than one recorded pronunciation, the ending you are hearing may not be the ending that was matched. Speak the line aloud with the pronunciation you intend. If the pair does not hold, search the other word of the pair instead and see whether the two agree there."
+        },
+        {
+          "title": "The result is empty",
+          "body": "A filter you have set is the usual reason. Relax the syllable filter — widen it or clear it — and run the search again. A longer candidate may still fit if you can shorten the line around it."
+        },
+        {
+          "title": "The tool does not know the word",
+          "body": "The dictionary is a fixed bundled list of English words. If a word is not in it — an unusual spelling, a coinage, a name — the tool says so instead of inventing a rhyme. Try the standard spelling, or search a plain word with a similar ending."
+        },
+        {
+          "title": "The tool reports no match",
+          "body": "That is an honest answer rather than a failure: the word is known, but nothing in the dictionary rhymes with it under the filters currently set. Widen the filters, accept a near rhyme, or move the rhyme to a different word in the line."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the finder see what I search for?",
+      "answer": "No. The dictionary travels with the page and the matching happens on your device, so the word you type is not sent to a server to be looked up."
+    },
+    {
+      "question": "Will it write the line or the verse for me?",
+      "answer": "No. It is a rhyming dictionary: it looks up endings and shows you the words. The lines stay yours to write."
+    },
+    {
+      "question": "Can I use it for words from other languages?",
+      "answer": "The dictionary is English, so words from other languages generally come back as unknown, and any matches they produce should be checked by ear."
+    },
+    {
+      "question": "How do I keep the words I like while I keep writing?",
+      "answer": "Add them to the shortlist on the page. It lives in your browser for the current visit, and you can copy it or export it as a TXT file to carry into your own document."
+    },
+    {
+      "question": "How do I find words that sound smooth rather than forced?",
+      "answer": "Read the two lines aloud together. If you had to turn the sentence around to reach the rhyme, or if the rhyming word is the only unusual word in the line, the rhyme is doing work the line should be doing. Choose the plainer candidate, and place the rhyming word where a stressed beat already falls."
+    }
+  ]
+}
