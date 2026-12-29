@@ -204,6 +204,10 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     const url = new URL(request.url);
     if (url.pathname === "/api/_site/contact" && request.method === "POST") return handleContact(request, env);
+    if (url.pathname === "/api/_site/events") {
+      if (request.method === "POST") return handleEvents(request, env);
+      return new Response(JSON.stringify({ error: "method_not_allowed" }), { status: 405, headers: { "Content-Type": "application/json; charset=utf-8", "Allow": "POST", "Cache-Control": "no-store" } });
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -278,6 +282,44 @@ async function handleContact(request, env) {
       "INSERT INTO shipsite_contact_messages (id, name, email, message, ip) VALUES (?, ?, ?, ?, ?)"
     ).bind(id, name, email, message, ip).run();
     return json(200, { ok: true, id });
+  } catch {
+    return json(500, { error: "storage_error" });
+  }
+}
+
+// POST /api/_site/events — one row per visitor measurement event
+// (owner-accounts.md "Events"), including task_start, task_complete, export
+// and page_view from the kit. Server-only names (rows with evs_ ids) are
+// refused from a page.
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const SERVER_EVENT_NAMES = new Set([
+  "purchase", "refund", "paid_task", "checkout_started",
+  "checkout_completed", "checkout_expired", "payment_failed",
+]);
+async function handleEvents(request, env) {
+  const json = (status, body) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store" },
+    });
+  try {
+    let data;
+    try { data = await request.json(); } catch { return json(400, { error: "invalid_input" }); }
+    const name = typeof data.name === "string" ? data.name.trim() : "";
+    if (!EVENT_NAME.test(name) || SERVER_EVENT_NAMES.has(name)) return json(400, { error: "invalid_name" });
+    if (!env.DB) return json(500, { error: "storage_unavailable" });
+    const path = typeof data.path === "string" ? data.path.slice(0, 400) : "";
+    const props = data.props && typeof data.props === "object" && !Array.isArray(data.props) ? { ...data.props } : {};
+    if (request.headers.get("x-shipsite-probe") === "1" || request.headers.get("x-shipsite-qa-visit")) props.probe = 1;
+    // Aggregate measurement (lib/site-config.json runtimePrivacy.analytics = "aggregate"):
+    // never retain sid, attempt_id or checkout reference.
+    delete props.attempt_id;
+    delete props.ref;
+    const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(id, name, path, JSON.stringify(props), new Date().toISOString(), "").run();
+    return json(200, { ok: true });
   } catch {
     return json(500, { error: "storage_error" });
   }
