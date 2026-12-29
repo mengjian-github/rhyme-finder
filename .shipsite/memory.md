@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-29 · 修正押韵工具的三个缺陷：改词后旧结果不可再下载、迟到请求不回填、多读音不混排。 — owner's words: "沿原押韵工具修正改词后旧结果仍可下载、迟到请求回填及多读音混排。保留当前选词、键盘操作、收藏、词典许可与免费匿名本地导出，保留登录、收费状态和其他改动。" — examples, not rules: 改词后旧结果仍可下载; 迟到请求回填; 多读音混排 — why: 操作者要求在保留现有选词、键盘操作、收藏、词典许可、免费匿名本地导出、登录与收费状态等改动的前提下只修这些缺陷。 (from owner)
 
 ## Never do
 _(none yet)_

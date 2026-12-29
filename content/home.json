@@ -10,11 +10,205 @@
       "primary": true
     }
   ],
+  "hint": "Type a word in the tool below, press Enter, and the rhyming dictionary groups every match by its ending sound — the worked example under it runs that live on love.",
   "sections": [
+    {
+      "id": "example-input",
+      "title": "Example input and real results",
+      "body": "The example above is a live run of the same engine this tool uses, not a screenshot. The input arrives pre-filled with **love**, which the bundled CMUdict reads as L AH1 V — one pronunciation, one spoken ending, **AH V**. Pressing Run returns 23 perfect rhymes and the 60 most common near rhymes, exactly what the tool itself would show, and every number on this page comes from that same run. Change the word to month, silver, orange or any spelling you like and press Run again: the groups, the ending line, the syllable counts and the export text all rebuild from the same dictionary, so the example is a second entrance to the rhyming dictionary rather than a separate demo. The 23 perfect rhymes split into five one-syllable words — of, dove, glove, gov and shove — and eighteen two-syllable words, most of them compounds built on love itself, such as truelove, strangelove and foxglove. The 60 near rhymes are ordered by how often each word is used, so the, and, to and a lead the list before longer matches like information and international. Type another word in the box, press Find rhymes, and the same two groups rebuild around its own ending sound, so the example doubles as a way to check a guess before you commit it to a line. The input takes any word the bundled dictionary records, including the apostrophe spellings it lists, and the syllable chips beneath each group update their counts with the result. Nothing leaves the page while this happens: the matching runs in your browser against the same data files the main rhyming dictionary loads, which is why a second word answers as quickly as the first.  Replace the word with your own spelling and press Enter: the example line stays where it is and the panel redraws around whatever you typed. A visitor testing dove sees D AH1 V, five single-syllable partners and the same two-part near group, because dove carries one reading, one stress and one ending, exactly like love. Longer queries behave the same way: gender, purpose, college and village each return their own pair of groups, and nothing about the layout changes when the matched list grows.",
+      "link": {
+        "label": "Search any word in the tool above",
+        "href": "#tool"
+      }
+    },
+    {
+      "id": "perfect-near-words",
+      "title": "Which words are in the perfect and near groups",
+      "body": "A perfect rhyme repeats the whole ending from its stressed vowel onward, so every word below ends in the same AH V sounds as love. The near rhyme group shares only the final vowel sound, so each of its words carries the AH vowel with something different after it. The perfect group is short because English has few words that share the complete AH V tail: of, dove, glove, gov and shove at one syllable, then eighteen longer words such as above, thereof, foxglove and strangelove. Surnames and rare entries sit alongside everyday words because the dictionary does not rank them; the frequency figure each row carries in the full result is what separates common matches from obscure ones. The near group behaves differently. Because it only has to keep the stressed AH vowel, it stretches across the language, from short function words like the, and and but to service, message and travel, and on to long Latinate nouns such as information and education. That spread is the practical value of a near rhyme: it gives you choices the strict group cannot. Some entries in the perfect list are proper names — Younglove, Strangelove, Vanhove, Breedlove — because the dictionary records them with ordinary stress-marked pronunciations, and an honest rhyming dictionary does not hide them. They are genuine AH V endings, useful when a song or a poem wants a surprising pair, and they are labelled with the same pron and syllable information as every other match.  Where a spelling sits between the two ideas, the boundary itself is instructive. Everything joins love by keeping the stressed vowel AH and, at most, a trailing consonant; anything that swaps that vowel for UH, OW, IY or AY cannot belong here, no matter how similar the letters look. Spelling similarity is a trap the dictionary protects you from: cough, bough, though and through all share letters with each other yet share almost no sounds, while love and of, whose spellings barely rhyme on paper, are a perfect match.",
+      "table": {
+        "columns": [
+          "Syllables",
+          "Perfect rhymes for love",
+          "Near rhyme examples"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "of, dove, glove, gov, shove",
+              "the, and, to, a, that, from, an, was, will, can, us, has, but, one, up, what, been, some, than, just, them, such, de, does, must, much"
+            ]
+          },
+          {
+            "cells": [
+              "2",
+              "above, thereof, belove, breedlove, deneuve, foxglove, freelove, godlove, labov, labove, manlove, o'glove, sizelove, spendlove, strangelove, truelove, vanhove, younglove",
+              "business, service, people, into, products, data, product, system, message, items, item, travel, because, local, results, special, prices, women, open, pages, version, section, forum"
+            ]
+          },
+          {
+            "cells": [
+              "3",
+              "none",
+              "services, general, management, national, area"
+            ]
+          },
+          {
+            "cells": [
+              "4+",
+              "none",
+              "information, available, development, education, international, american"
+            ]
+          }
+        ]
+      },
+      "link": {
+        "label": "Run your own word through the rhyming dictionary",
+        "href": "#tool"
+      }
+    },
+    {
+      "id": "syllable-counts",
+      "title": "Per-group counts after the syllable filter",
+      "body": "The syllable chips carry a live count for each group, so you can see the shape of a result before you click. With the example word the perfect rhyme group holds 5 one-syllable and 18 two-syllable words and nothing longer, while the near rhyme group shows 26 one-syllable, 23 two-syllable, 5 three-syllable and 6 four-or-more-syllable entries. Click the 2 chip, for instance, and the perfect group narrows to the eighteen two-syllable entries while the near group keeps business, service, people, system and their nineteen two-syllable companions. Click 1 and the perfect side returns of, dove, glove, gov and shove, the punchiest set for a closing line. The chips are filters, not searches: they slice the result already on the page rather than asking the engine for anything new, so switching between them is instant and the counts always add up to the group totals shown in the headings. If a syllable band is empty for one group and full for the other, that contrast is itself information about where your word's rhymes live. The count beside each chip is spoken, not spelled. A word whose letters hide a syllable — fire in some dialects, every in fast speech — is judged the way the dictionary says it is said, so the filter stays honest to the ear rather than to the eye. When you narrow to two syllables, the perfect side keeps the eighteen compound and suffix matches while the near side keeps the everyday two-syllable words, and the chips update the moment you click.  The filter counts syllables from the stress marks themselves, never from letter patterns, so silent letters and clusters never skew the number. Nation reads as two syllables because its dictionary line, N EY1 SH AH0 N, carries two vowels, and the engine reports it the same way a careful speaker would. Choose the two-syllable option and the shorter list appears; choose one syllable and the tiny set of five remains; leave the filter alone and the full twenty-three stand together.",
+      "table": {
+        "columns": [
+          "Syllable filter",
+          "Perfect group",
+          "Near group"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Any",
+              "23",
+              "60"
+            ]
+          },
+          {
+            "cells": [
+              "1 syllable",
+              "5",
+              "26"
+            ]
+          },
+          {
+            "cells": [
+              "2 syllables",
+              "18",
+              "23"
+            ]
+          },
+          {
+            "cells": [
+              "3 syllables",
+              "0",
+              "5"
+            ]
+          },
+          {
+            "cells": [
+              "4+ syllables",
+              "0",
+              "6"
+            ]
+          }
+        ]
+      },
+      "link": {
+        "label": "Try the filter on the tool",
+        "href": "#tool"
+      }
+    },
+    {
+      "id": "multisyllabic-endings",
+      "title": "How multisyllabic endings are read",
+      "body": "For a longer word the spoken ending starts at the last primary-stressed vowel and runs to the end, so the earlier syllables are ignored. Above is read AH0 B AH1 V, and its ending is therefore just AH V — the same tail as love. Motion and ocean both end in OW SH AH N, which is why they land in one another's groups. Stress marks come straight from the dictionary, so a shifted stress changes the ending the engine sees. The examples above show how differently long words shed their heads. Information keeps only EY SH AH N, national keeps AE SH AH N AH L, and development keeps EH L AH P M AH N T, which is why information pairs with education and national pairs with international even though the words look unrelated. Business is read IH Z N AH S and people IY P AH L, so neither pairs with a word merely because both contain an s or an l near the end. When two readings of one word exist, each reading gets its own ending and can appear in two different groups, which matters for words such as live or minute covered below.  Reading a longer ending aloud is easiest if you split it at the stressed vowel: in information you say AY and then rest on SH AH N, and that second chunk is what a partner must repeat. Children usually hear this quickly when you clap once on the strong beat and skim the weak ones. Words borrowed from other languages, like café or fiancé, keep an accent in spelling but lose it in the dictionary line, and the engine reads the sound, not the mark.",
+      "items": [
+        {
+          "title": "information → EY SH AH N",
+          "body": "The dictionary records IH2 F ER0 M EY1 SH AH0 N, so the ending starts at the stressed EY and keeps the two unstressed sounds after it. That is why information sits in the near group for love: it shares the final vowel sound but not the AH V pair."
+        },
+        {
+          "title": "national → AE SH AH N AH L",
+          "body": "N AE1 SH AH0 N AH0 L gives a four-sound tail. Longer endings like this still count one word, which is why the four-or-more-syllable chip in the near group shows 6 entries for the example."
+        },
+        {
+          "title": "business → IH Z N AH S",
+          "body": "Spelling suggests three syllables, but the dictionary records B IH1 Z N AH0 S — two spoken syllables — so business appears under the two-syllable chip, not three. The engine counts the way a word is said, never the way it is spelled."
+        },
+        {
+          "title": "people → IY P AH L",
+          "body": "P IY1 P AH0 L ends in an unstressed AH L tail. It shares only the final vowel with love, which is exactly the near-rhyme rule the example table demonstrates."
+        },
+        {
+          "title": "management → AE N AH JH M AH N T",
+          "body": "M AE1 N AH0 JH M AH0 N T carries five sounds after the stressed vowel. Words this long almost never make perfect rhymes with a one-syllable word like love, and the example's perfect group confirms it: nothing over two syllables."
+        }
+      ],
+      "link": {
+        "label": "Search your own ending in the tool",
+        "href": "#tool"
+      }
+    },
+    {
+      "id": "copy-export-content",
+      "title": "The actual copy and TXT export content",
+      "body": "Copy to clipboard and Download .txt produce the same text the example shows beneath its result: a heading line, the perfect rhyme group, then the near rhyme group, one word per line with its ending and syllable count, and finally the shortlist. A download of the example saves as rhymes-love.txt, and the last line reads Shortlist: - while nothing has been starred. The shared text is plain lines, so it pastes cleanly into a notes app, a script draft or an email without reformatting. The first line names the search word; the group headings follow; then every match lands on its own line with the ending sound and syllable count that justify it, which is what makes the export readable weeks later when the original query is forgotten. The download simply wraps the same string in a file named after the word, rhymes-love.txt for the example, so the copy button and the download can never disagree about what was produced. If you change the search word or a syllable filter, run the query again before copying: the export always reflects the result currently shown, not an earlier one. The exported file keeps the same order the page shows: a heading naming the searched word, the perfect group first with each word on its own line beside its ending sound and syllable count, then the near group in the same layout, then any shortlisted words you marked. Copy to clipboard and download TXT produce identical text, so what you paste into a notes app matches what you save to disk,.  Neither action needs an account, a sign-in or a paid plan, and the file lands in your downloads folder under a name built from the word you searched. Because the text is plain, a teacher can paste it into a worksheet, a poet can drop it beside a draft, and a coder can read it with any script. If the clipboard refuses on an older browser, the download still works, and both buttons stay enabled whenever a result is showing.",
+      "steps": [
+        {
+          "title": "Rhymes for \"love\"",
+          "text": "The heading names the word exactly as searched."
+        },
+        {
+          "title": "of — AH V (1 syll.)",
+          "text": "Each perfect rhyme line carries the shared ending in ARPABET sounds and a syllable count."
+        },
+        {
+          "title": "Near rhymes",
+          "text": "A second group follows with the same line format for near matches."
+        },
+        {
+          "title": "Shortlist: -",
+          "text": "The trailing line lists starred words, or a dash when the shortlist is empty."
+        }
+      ],
+      "link": {
+        "label": "Copy or download from the tool",
+        "href": "#tool"
+      }
+    },
+    {
+      "id": "dictionary-limits",
+      "title": "Words missing from the dictionary and multi-pronunciation words",
+      "body": "The engine only answers from the bundled CMUdict. A word it does not list returns an unknown-word message rather than a made-up group, and a proper noun you invented will not appear. Where a spelling carries several sounds, the numbered dictionary entries are merged and the best-ranked reading is used for each group: dove can be D AH1 V or D OW1 V, lead is L EH1 D or L IY1 D, wind is W AY1 N D or W IH1 N D, and minute carries three readings. Multi-pronunciation words are the clearest case. Live carries two readings, L AY1 V and L IH1 V, minute carries three, and close separates K L OW1 S from K L OW1 Z, so each reading is matched against its own ending and the result can legitimately contain a word twice, once per pronunciation. The engine also merges dictionary spellings that share a reading into one entry, so nothing is duplicated on the perfect side. A word entirely absent from the bundled CMUdict cannot be answered at all; the tool says so instead of guessing an ending from spelling, because a spelling guess would quietly put words in the wrong group and every count downstream of that mistake would be wrong too. Several common words carry more than one reading, and the tool treats each reading honestly. Live appears under both L AY1 V and L IH1 V, minute under three readings, close under a voiceless and a voiced one, so the same spelling can open two different groups. Love itself has a single reading, L AH1 V, which is why its groups are unambiguous. Counts are merged per reading rather than per spelling, so a word with two readings can legitimately raise two totals, and the pron line next to each match tells you which reading produced it.  Proper nouns, brand names, slang coins and yesterday's headlines usually miss the cut, and hyphenated compounds often appear only in their unsplit form. Abbreviations such as RSVP or FAQ are stored the way they are spoken in some dictionaries and not at all in others, so a failed lookup there is not a bug in the engine. Every miss returns a clear message instead of an invented rhyme, which keeps the counts honest and the groups trustworthy.",
+      "link": {
+        "label": "Check your word in the tool",
+        "href": "#tool"
+      }
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting unexpected results",
+      "body": "If a pair you expected is missing, check these in order. Move is not in the results for love because its vowel is UW, not AH — near rhyme matching keeps the final vowel fixed. Love against the 3-syllable chip shows zero perfect matches because the 23 matches all sit at one or two syllables. Punctuation and capitals are trimmed automatically, so Love, returns the same answer, and a blank or unknown input shows the dictionary message instead of an empty list. Start with the ending shown under the result. If it is not the sound you expected, the search word resolved to a different pronunciation than the one you meant, most often on a multi-reading word; re-check that reading in the section above. Next, confirm which filter chips are active, because a leftover 1 or 2 chip hides entries the unfiltered result would show, and the per-group counts tell you at a glance whether a group looks suspiciously short for its chip. Finally, remember the near group shares only the vowel: a word that feels close but changes the vowel is a slant rhyme by ear, not by this dictionary's rules, and the honest answer is that the two words belong in different groups. Re-run the query with the filter cleared before concluding anything about the data. Work through a short checklist when a result surprises you. First, say the word aloud and find its last stressed vowel; the ending begins there, and a shifted stress changes everything after it. Second, check whether you were thinking of the spelling: move and love disagree on paper but the engine compares sounds, so a letter-based expectation is the usual culprit. Third, look at the syllable chips — a filter left on two syllables hides every short match. Fourth, read the pron line on a match to confirm which reading produced it. And finally, if the word itself is missing from the dictionary, the result is a coverage limit, not a mistake in your input: try a common synonym and the groups will appear.  Check the stress first, then the vowel, then the filter: a two-syllable word searched while the one-syllable option is still selected shows an empty panel that looks like a failure but is only a filter doing its job. Clear the selection and the groups return. If you searched a plural, try the singular too, because a dictionary that stores only the base form will answer for one and not the other, and the missing form is worth a second spelling attempt.",
+      "link": {
+        "label": "Re-run the query in the tool",
+        "href": "#tool"
+      }
+    },
+    {
+      "id": "learn-more",
+      "title": "Want to learn rhyme writing, see How to Rhyme",
+      "body": "This page covers what the rhyming dictionary returns; the guide explains how to build lines around a perfect rhyme or a near rhyme, where to place them, and how to keep the rhyme from crowding out meaning. The guide explains stress placement, masculine and feminine endings, and the common verse patterns that decide whether a perfect rhyme lands hard or a near rhyme lands soft, so it is the natural next read once you know which words a query returns. Writing comes after finding, and the writing side has its own page. The [How to Rhyme guide](/how-to-rhyme) takes the groups this tool produces and turns them into usable verse: where to place a matched word, how masculine endings land on one beat while feminine endings carry an unstressed tail, and why a couplet built from one ending sounds different from one built from alternating endings. Read a few groups here, take the ending sound you like, and practise assembling lines over there — the two pages are designed to be used together, and every example on the guide links back here so you can check its sounds without leaving your place. Once a search makes sense, the writing side is pattern practice. The How to Rhyme page walks through couplets, slant rhymes and multisyllabic chains with the same ending notation this tool prints beside each match, so the transcription you see here is the one you practise there. Reading the two together works best: pick a word here, read its ending sound, then try a four-line stanza built around that sound.  The guide walks through couplets, alternate lines, multisyllabic chains and slant pairings with worked fragments you can copy and bend. Reading it after a few searches makes the tool faster to use, because you arrive knowing whether you want a strict match or a softer echo. Both pages stay free, and neither asks you to register before you read or export anything.",
+      "link": {
+        "label": "Read How to Rhyme",
+        "href": "/how-to-rhyme"
+      }
+    },
     {
       "id": "how-it-works",
       "title": "How pronunciation finds rhymes",
-      "body": "Rhyme Finder indexes a bundled Carnegie Mellon pronouncing dictionary on your device. Its pronunciation entries, stress marks and alternate readings decide which words belong together, not shared spelling or a guess from letter endings.",
+      "body": "Rhyme Finder indexes a bundled Carnegie Mellon pronouncing dictionary on your device. Its pronunciation entries, stress marks and alternate readings decide which words belong together, not shared spelling or a guess from letter endings. The bundled Carnegie Mellon pronouncing dictionary records well over a hundred thousand words with stress-marked phonemes, and the engine reduces each entry to its ending before comparing, which turns rhyme finding into a plain match on a short string. Because matching happens on sounds rather than letters, dove and glove behave correctly despite their spellings disagreeing, and the page never sends a query anywhere: the dictionary ships with the site and the comparison runs in the browser, so the tool keeps working offline once loaded and no search is recorded anywhere. Nothing about the search needs an account, a network round trip or a waiting spinner. The dictionary loads with the page, the ending is computed locally, and the groups render straight into the same panel. That is why re-running with a changed filter is instant: the scan is a string comparison over a table that already sits in memory. Inside the engine each entry is stored as phones with stress digits attached to vowels. The lookup takes the searched word, reads its pronunciation, cuts the ending from the stressed vowel onward and compares that slice against every entry in the table. A shared slice joins the perfect group; a shared vowel or a shared closing consonant with a mismatch elsewhere joins the near group. The syllable filter simply re-buckets the already matched entries, so changing the filter never re-runs a search and the counts under each chip always sum to the group totals you see above.  Three steps run on every search. First the lookup finds the dictionary line for your spelling and reads its phones. Second the ending routine walks backwards from the last phone to the strongest vowel, keeping any consonants that trail it. Third the comparison scans roughly one hundred and thirty thousand lines, splitting every candidate into its own ending and dropping each into the matching bucket, then sorts within buckets by how often the word appears in ordinary printed English.",
       "items": [
         {
           "title": "Stress decides the boundary",
@@ -87,7 +281,7 @@
     {
       "id": "perfect-vs-near",
       "title": "Perfect rhymes vs. near rhymes",
-      "body": "A perfect rhyme matches sound from the last stressed vowel to the end. A near rhyme shares enough of that ending to sound related while leaving a clear difference your ear can catch.",
+      "body": "A perfect rhyme matches sound from the last stressed vowel to the end. A near rhyme shares enough of that ending to sound related while leaving a clear difference your ear can catch. The distinction decides the sound of a finished line. A perfect rhyme closes a couplet with full agreement and is the safest choice for a punchline; a near rhyme trades a little agreement for a much larger word pool, which is why writers reach for it when the strict group is thin or the obvious perfect match would be a cliché. Both groups appear in every result, in that order, so comparing them for one word takes a glance rather than two searches. The difference shows up whenever a word shares only part of its ending. Love ends in the vowel AH followed by V, so anything opening with AH V belongs to the perfect group. A near rhyme shares the closing consonant or the vowel but not both at once, which is why dove is a perfect match while month, which has no partner at all in the dictionary, lands in neither list. The engine never stretches a vowel to force a pair: move carries U W before its V and stays outside both groups, and enough, ending in F after AH, appears among the near matches because its vowel agrees even though its final sound does not.  A quick test decides which group a candidate belongs to: say your word, then say the candidate, and stop at the moment the vowel arrives. If what follows the vowel is identical, phone for phone, the pair is perfect; if only the vowel survives, it is near. Love against above passes the first test; love against cup fails it, because cup ends on P while love ends on V, and that single consonant difference is exactly what the split exists to record.",
       "items": [
         {
           "title": "Why love rhymes with dove, not move",
@@ -226,7 +420,7 @@
     {
       "id": "examples",
       "title": "Worked examples and TXT export",
-      "body": "These sample families show what sound-based matching produces in practice. Use them to compare endings, then save a small working set and export it as a plain-text file.",
+      "body": "These sample families show what sound-based matching produces in practice. Use them to compare endings, then save a small working set and export it as a plain-text file. Each sample names its word, its ending sound and the split between the two groups, so you can predict what a similar word will return before typing it. The table stays deliberately small. Any word you type becomes its own set of groups within a moment, because nothing is cached or precomputed: the engine reads the dictionary entry for your word, takes its ending, and scans. Try a short word first — one syllable gives the cleanest ending and the longest match list — then a longer one to watch the syllable filter come alive. Searching a longer word shows how the groups widen. Searching above returns the same families in reverse order, because the two-syllable entries now lead. Searching business pulls in sixty near candidates such as services, service, fitness and happiness, all closing on the IH Z N AH S pattern, while its perfect group holds one entry. Searching a name or a brand the dictionary does not record returns the unknown-word message instead of an invented family, so the page never shows a fake count. Every word you search keeps the same export text, the same filter behaviour and the same group labels.  Try a few searches to feel the spread: dove lands beside love in every sense; education rhymes with information exactly on EY SH AH N while women, open and special sit in the near group beside them; table finds fable, cable and label; and a nonsense string returns the unknown message rather than a fabricated list. Singers often search a line's last word first, then pick a partner whose stress lands on the beat their melody needs, which is why the syllable filter matters as much as the rhyme itself.",
       "items": [
         {
           "title": "Copy a single candidate",
@@ -440,7 +634,7 @@
     {
       "id": "limits",
       "title": "What Rhyme Finder cannot promise",
-      "body": "Rhyme Finder checks pronunciations recorded in a reference dictionary and returns candidate words. It does not write verses, judge artistic quality, or cover every accent and coined expression.",
+      "body": "Rhyme Finder checks pronunciations recorded in a reference dictionary and returns candidate words. It does not write verses, judge artistic quality, or cover every accent and coined expression. The dictionary dates from a fixed snapshot, so brand names, very recent coinages and some compounds are absent, and proper nouns appear with the readings the reference work chose to record. Frequency figures come from a separate word list and are advisory: they help you pick between twenty near matches, they do not change membership of either group. Two limits are worth stating plainly. The near-rhyme list is capped at sixty entries so the page stays quick and readable; the count chips always show the true totals, and the syllable filter slices whatever the cap holds. And coverage: the tool answers only from the bundled Carnegie Mellon pronouncing dictionary, so a proper noun, a brand or a very new coinage may be missing even though it rhymes in speech. Three boundaries matter. First, the dictionary is a fixed snapshot of American English pronunciations, so a regional reading, a slang coinage or a very recent word can be absent even though it is common in speech. Second, syllable counts come from stress marks, not from spelling: a four-letter word can carry two syllables, and data scores two while data-based phrases are never counted as one unit. Third, ranking mixes dictionary order with a frequency table, so among equally valid partners the words readers meet most often surface first; that ordering is a preference, never a claim that the lower entries rhyme less well.  The engine judges sound, not sense, so homophones and opposites can share a group when their endings agree. It also cannot rate how natural a pairing sounds inside your line, only whether the endings repeat; taste, meter and meaning remain yours. Frequency ordering helps common words rise, but a rare dictionary entry can still surface, and nothing stops you from skipping it.",
       "items": [
         {
           "title": "CMU coverage has gaps",

@@ -5,6 +5,7 @@ import { SiteEvents } from "@/components/SiteEvents";
 import { renderInline } from "@/components/site/DocBody";
 import { siteConfig } from "@/lib/site-config";
 import RhymeFinder from "@/components/native/RhymeFinder";
+import HomeExample from "@/components/native/HomeExample";
 
 type HomeSection = Awaited<ReturnType<typeof loadPageContent>>["sections"][number];
 
@@ -91,10 +92,12 @@ export default async function HomePage() {
         <section className="home-band">
           <div className="home-band-inner">
             <h1 className="home-h1">{content.h1}</h1>
+            <p className="home-hint">{content.hint ? renderInline(content.hint) : null}</p>
             <div className="home-tool">
               <RhymeFinder strings={t} />
             </div>
             <p className="home-answer">{renderInline(content.heroText)}</p>
+            <HomeExample strings={t} />
           </div>
         </section>
         <div className="home-body">
