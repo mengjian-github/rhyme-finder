@@ -29,7 +29,7 @@ export type SearchOutcome =
   | { status: "loading"; }
   | { status: "error"; }
   | { status: "unknown"; }
-  | { status: "ok"; perfect: RhymeWord[]; near: RhymeWord[]; ending: string };
+  | { status: "ok"; perfect: RhymeWord[]; near: RhymeWord[]; ending: string; endings: string[] };
 
 type Dict = {
   /** word -> pronunciations (';'-separated) */
@@ -117,7 +117,14 @@ export function loadDictionary(): Promise<Dict> {
             ? (freqJson as { freq: string[] }).freq
             : [];
         const words = new Map<string, string[]>();
-        for (const [w, p] of Object.entries(wordsJson)) words.set(w, p.split(";"));
+        // Numbered CMUdict keys are alternate sounds of the same spelling.
+        for (const [key, phones] of Object.entries(wordsJson)) {
+          const spelling = key.replace(/\(\d+\)$/, "");
+          const options = words.get(spelling) ?? [];
+          const values = phones.split(";").map((value) => value.trim()).filter(Boolean);
+          const combined = key === spelling ? [...values, ...options] : [...options, ...values];
+          if (combined.length) words.set(spelling, [...new Set(combined)]);
+        }
         const freq = new Map<string, number>();
         freqList.forEach((w, i) => freq.set(w, i));
         return { words, freq };
@@ -132,7 +139,7 @@ export function loadDictionary(): Promise<Dict> {
 
 const MAX_PER_GROUP = 60;
 
-export async function findRhymes(rawWord: string, syllableFilter: "any" | "1" | "2" | "3" | "4+"): Promise<SearchOutcome> {
+export async function findRhymes(rawWord: string, syllableFilter: "any" | "1" | "2" | "3" | "4+", preferredEnding = ""): Promise<SearchOutcome> {
   const word = normalize(rawWord);
   if (!word) return { status: "unknown" };
   let dict: Dict;
@@ -144,10 +151,15 @@ export async function findRhymes(rawWord: string, syllableFilter: "any" | "1" | 
   const pronunciations = dict.words.get(word);
   if (!pronunciations) return { status: "unknown" };
 
-  const queryRank = dict.freq.get(word) ?? 1_000_000;
-  const queryPhones = phones(pronunciations[0]);
-  const queryEnding = spokenEnding(pronunciations[0]);
-  const endingKey = queryEnding.map((p) => p.replace(/[012]$/, "")).join(" ");
+  const families = pronunciations.map((pronunciation) => {
+    const tail = spokenEnding(pronunciation);
+    return { pronunciation, tail, key: tail.map((p) => p.replace(/[012]$/, "")).join(" ") };
+  });
+  const endings = [...new Set(families.map((family) => family.key))];
+  const selected = families.find((family) => family.key === preferredEnding) ?? families[0];
+  const queryPhones = phones(selected.pronunciation);
+  const queryEnding = selected.tail;
+  const endingKey = selected.key;
   const queryLastVowel = lastVowelPhone(queryPhones);
 
   const perfect: RhymeWord[] = [];
@@ -193,6 +205,7 @@ export async function findRhymes(rawWord: string, syllableFilter: "any" | "1" | 
     perfect: perfect.slice(0, MAX_PER_GROUP),
     near: near.slice(0, MAX_PER_GROUP),
     ending: endingKey,
+    endings,
   };
 }
 

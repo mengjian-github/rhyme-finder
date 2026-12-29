@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { findRhymes, type RhymeWord } from "@/lib/rhyme-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -33,6 +33,7 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
   const [perfect, setPerfect] = useState<RhymeWord[]>([]);
   const [near, setNear] = useState<RhymeWord[]>([]);
   const [ending, setEnding] = useState("");
+  const [endings, setEndings] = useState<string[]>([]);
   const [searched, setSearched] = useState("");
   const [shortlist, setShortlist] = useState<string[]>([]);
   const [pickMode, setPickMode] = useState(false);
@@ -41,35 +42,64 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const outputRef = useRef<HTMLDivElement>(null);
 
+  const revision = useRef(0);
+  const copyTimer = useRef<number | null>(null);
+  useEffect(() => () => {
+    revision.current++;
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+  }, []);
+
+  function editWord(next: string) {
+    revision.current++;
+    setWord(next);
+    setPickFocus(0);
+    setErrorCode(null);
+    setStatus("idle");
+    setPerfect([]);
+    setNear([]);
+    setEnding("");
+    setEndings([]);
+    setSearched("");
+    setCopied(null);
+  }
+
   const counts = useMemo(() => {
     if (status !== "result") return null;
     return { perfect: perfect.length, near: near.length };
   }, [status, perfect, near]);
 
   const run = useCallback(
-    (raw: string, f: Filter) => {
+    (raw: string, f: Filter, preferredEnding = "") => {
       const w = raw.trim().toLowerCase();
       if (!w) {
         inputRef.current?.focus();
         return;
       }
+      const ticket = ++revision.current;
+      setPickFocus(0);
+      setCopied(null);
       setStatus("working");
       setErrorCode(null);
-      findRhymes(w, f === "4" ? "4+" : f === "any" ? "any" : f)
+      findRhymes(w, f === "4" ? "4+" : f === "any" ? "any" : f, preferredEnding)
         .then((outcome) => {
+          if (ticket !== revision.current) return;
           if (outcome.status === "ok") {
             setPerfect(outcome.perfect);
             setNear(outcome.near);
             setEnding(outcome.ending);
+            setEndings(outcome.endings);
             setSearched(w);
             setStatus("result");
-            requestAnimationFrame(() => outputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+            requestAnimationFrame(() => {
+              if (ticket === revision.current) outputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            });
           } else {
             setErrorCode(outcome.status === "unknown" ? "unknown-word" : "load-failed");
             setStatus("error");
           }
         })
         .catch(() => {
+          if (ticket !== revision.current) return;
           setErrorCode("load-failed");
           setStatus("error");
         });
@@ -79,7 +109,7 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    run(word, filter);
+    run(word, filter, ending);
   };
 
   const toggleKeep = (w: string) => {
@@ -87,18 +117,22 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
   };
 
   const copy = async (text: string, key: string) => {
+    const ticket = revision.current;
     try {
       await navigator.clipboard.writeText(text);
+      if (ticket !== revision.current) return;
+      if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
       setCopied(key);
-      setTimeout(() => setCopied((c) => (c === key ? null : c)), 1600);
+      copyTimer.current = window.setTimeout(() => setCopied((c) => (c === key ? null : c)), 1600);
     } catch {
-      setCopied(null);
+      if (ticket === revision.current) setCopied(null);
     }
   };
 
   const copyAll = () => {
     const lines = [
       formatMessage(strings.resultsHeading, { word: searched }),
+      ...(endings.length > 1 ? [strings.endingLabel + " — " + ending] : []),
       ...perfect.map((r) => `${r.word} — perfect (${r.syllables} ${strings.syllableSuffix})`),
       ...near.map((r) => `${r.word} — near (${r.syllables} ${strings.syllableSuffix})`),
     ].join("\n");
@@ -108,6 +142,7 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
   const downloadTxt = () => {
     const lines = [
       formatMessage(strings.resultsHeading, { word: searched }),
+      ...(endings.length > 1 ? [strings.endingLabel + " — " + ending] : []),
       "",
       strings.perfectTitle,
       ...perfect.map((r) => `${r.word} — ${spokenEndingLabel(r)} (${r.syllables} ${strings.syllableSuffix})`),
@@ -225,7 +260,7 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
               autoCapitalize="off"
               spellCheck={false}
               required
-              onChange={(e) => setWord(e.target.value)}
+              onChange={(e) => editWord(e.target.value)}
             />
             <div className="try-words">
               <span className="try-label">{strings.sample}</span>
@@ -246,7 +281,7 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
               onChange={(e) => {
                 const f = e.target.value as Filter;
                 setFilter(f);
-                if (status === "result" && searched) run(searched, f);
+                if (word.trim()) run(word, f, ending);
               }}
             >
               <option value="any">{strings.syllableAny}</option>
@@ -289,6 +324,21 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
         {status === "result" && (
           <>
             <h2 className="results-heading">{formatMessage(strings.resultsHeading, { word: searched })}</h2>
+            {endings.length > 1 && (
+              <div className="field">
+                <label htmlFor="rhyme-pronunciation">{strings.endingLabel}</label>
+                <select
+                  id="rhyme-pronunciation"
+                  className="syll-select"
+                  value={ending}
+                  onChange={(event) => run(searched, filter, event.target.value)}
+                >
+                  {endings.map((sound) => (
+                    <option key={sound} value={sound}>{sound}</option>
+                  ))}
+                </select>
+              </div>
+            )}
             <p className="results-status">
               {counts && formatMessage(strings.statusFound, { perfect: counts.perfect, near: counts.near })}
               {filter !== "any" && ` · ${formatMessage(strings.statusFilter, { filter: filter === "4" ? strings.syllableFourPlus : filter })}`}
