@@ -19,6 +19,10 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handleAuthFallback, handleStripeWebhook, handlePayPlan, fulfillStripeEvent } from "./backend/site-auth-pay.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -203,11 +207,29 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const url = new URL(request.url);
+    // Platform auth bridge first: when the broker pair is bound it owns
+    // /api/auth/config, /api/auth/me, /api/auth/logout and the Google
+    // start/callback routes (owner-accounts.md, sign-in). It returns null
+    // while unbound and the site's own fallbacks below answer instead.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    // Platform Stripe relay: POST /api/pay/relay with OWNER_RELAY_SECRET
+    // verified there; fulfillment itself is shared with /api/pay/webhook in
+    // fulfillStripeEvent below.
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
     if (url.pathname === "/api/_site/contact" && request.method === "POST") return handleContact(request, env);
     if (url.pathname === "/api/_site/events") {
       if (request.method === "POST") return handleEvents(request, env);
       return new Response(JSON.stringify({ error: "method_not_allowed" }), { status: 405, headers: { "Content-Type": "application/json; charset=utf-8", "Allow": "POST", "Cache-Control": "no-store" } });
     }
+    const sessionRoute = handleAuthFallback(request, env, url);
+    if (sessionRoute) return sessionRoute;
+    if (url.pathname === "/api/pay/webhook") return handleStripeWebhook(request, env);
+    if (url.pathname === "/api/pay/plan") return handlePayPlan(env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
