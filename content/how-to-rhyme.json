@@ -14,7 +14,7 @@
     {
       "id": "try-it-now",
       "title": "Try it now",
-      "body": "The finder is on the home page: one box, one Enter key, and results grouped by how closely the words rhyme. [Open the rhyme finder](/) and put a word of your own in the box — love is a good first try, because the answer shows the difference between a sound match and a spelling match. The dictionary is bundled with the page and the lookup runs on your device, so what you get back is a plain list of words you can read, copy and keep writing from.",
+      "body": "To learn how to rhyme by ear, begin with three words that look almost alike. Say though, through and rough. Write down one partner for each before you see the list. Then [open the rhyme finder](/) and search for them one at a time with Syllables set to Any. Listen for the different vowels in go, you and tough.\n\nIf you want to hear how to rhyme across different word lengths, try this pair. Search for love. The perfect group includes glove and above. Say above with its natural stress and listen to how little time you spend on the first syllable. Try fitting it into a gap where glove sounded too abrupt.",
       "items": [
         {
           "title": "What the groups mean",
@@ -29,7 +29,7 @@
     {
       "id": "sound-endings",
       "title": "Perfect, near and longer endings",
-      "body": "Every rhyme has a sound ending: the stretch of the word that begins at its last stressed vowel and runs to the end. Everything before that vowel is free, which is why words that look nothing alike can still rhyme. In a one-syllable word the ending is the whole word, so short words are the easiest place to learn the habit.",
+      "body": "The key to understanding how to rhyme a longer word is finding the last stressed vowel. Keep that vowel and every sound that follows it. Two words can start quite differently and still have exactly the same ending. They can also end in the same letters and sound nothing alike.\n\nWhen you are deciding how to rhyme a word with two readings, use it in a full sentence first. Read dove as the name of a bird, then as a verb for entering water. If those readings differ in your accent, make a separate list for each. The surrounding words will tell listeners which reading you chose.",
       "items": [
         {
           "title": "Find the last stressed vowel",
@@ -56,7 +56,7 @@
     {
       "id": "where-rhymes-go",
       "title": "Where rhymes go",
-      "body": "Rhyming words normally sit at the ends of lines, on a beat the reader already expects. The scheme is simply the pattern of which line endings match which, and once you pick a scheme you know how many end words you have to find. The pairs below are the same verified ones used everywhere on this page, set into three of the commonest patterns.",
+      "body": "To work out how to rhyme the ends of lines, start with the timing. Adjacent rhymes arrive close together. Alternating rhymes ask the listener to carry an earlier sound across an intervening line.\n\nTo hear an echo inside a line, put a short pause in the middle of a sentence and listen to the word just before it. Try echoing that word near the end. Read the sentence again without the pause. If the echo still sounds natural, you have more freedom to change the final word.",
       "items": [
         {
           "title": "Couplets",
@@ -79,7 +79,7 @@
     {
       "id": "worked-example",
       "title": "A four-line verse, built step by step",
-      "body": "Here is the whole job done once, from a blank page to four finished lines. Every end word below was checked in the finder; none of it is a guess about what a tool might return.",
+      "body": "Here is how to rhyme four lines without deciding every ending in advance. Begin with a night walk beside a river. Choose one detail you can see and another you can hear. Write your first line in everyday language, then use its last word as the starting point.\n\nLook at the two pairs separately as you work. The first pair carries the lighting in the scene. The second carries the colour and movement. If one pair sounds too obvious, change just those two endings and listen again. That lets you test a change without losing the rest of the verse.",
       "items": [
         {
           "title": "1. Choose the end word from the meaning",
@@ -110,7 +110,7 @@
     {
       "id": "common-mistakes",
       "title": "Common mistakes and how to fix them",
-      "body": "Most bad rhymes come from reading with the eyes instead of the ears, or from forcing a word into a line it does not belong in. Both are easy to catch once you know what to listen for.",
+      "body": "A useful test when learning how to rhyme is to hide the spelling. Ask someone to read the words in their usual accent while you listen. If you hear a different vowel or a missing consonant, decide whether the difference makes a useful near rhyme.\n\nIf you are stuck on how to rhyme a difficult name, try moving it. Put the name at the beginning of the sentence and end with an action. If the name belongs at the end, let another line carry the echo. Readers can follow a sound across a pause without hearing it at every line break.\n\nWhen you want to check how to rhyme a word with a specific number of syllables, try the main search on the homepage. Search for love and choose 2. Our text download listed 18 perfect matches. At 3, it listed none in that group. Change back to Any before you try another word. The worked example farther down the homepage can keep the original total above a shorter list. Count the actual entries in the download when you need an exact number.",
       "items": [
         {
           "title": "Forcing a spelling rhyme",

@@ -38,8 +38,10 @@ export default function HomeExample({ strings }: { strings: UiStrings }) {
   const run = useCallback(async (raw: string, f: Filter) => {
     const ticket = ++revision.current;
     setStatus("working");
+    setCounts(null);
     const [outcome, chipCounts] = await Promise.all([findRhymes(raw, f), countBySyllables(raw)]);
     if (ticket !== revision.current) return;
+    setSearched(raw.trim().toLowerCase().replace(/\s+/g, " "));
     if (outcome.status !== "ok") {
       setStatus(outcome.status);
       setCounts(chipCounts);
@@ -49,7 +51,6 @@ export default function HomeExample({ strings }: { strings: UiStrings }) {
     setNear(outcome.near);
     setEnding(outcome.ending);
     setCounts(chipCounts);
-    setSearched(raw.trim().toLowerCase().replace(/\s+/g, " "));
     setStatus("result");
   }, []);
 
@@ -98,6 +99,12 @@ export default function HomeExample({ strings }: { strings: UiStrings }) {
           />
           <button type="submit">Find rhymes</button>
         </div>
+        {counts && (
+          <p className="home-example-status">
+            Button counts show perfect / near matches within the original list.
+            Each filter runs a new search and can return more words.
+          </p>
+        )}
         <div className="home-example-filters" role="group" aria-label={strings.syllableLabel}>
           {FILTERS.map((f) => (
             <button
@@ -105,6 +112,7 @@ export default function HomeExample({ strings }: { strings: UiStrings }) {
               type="button"
               aria-pressed={filter === f.key}
               className={filter === f.key ? "home-example-chip is-active" : "home-example-chip"}
+              disabled={!word.trim()}
               onClick={() => pickFilter(f.key)}
             >
               {strings[f.labelKey]}
@@ -125,7 +133,7 @@ export default function HomeExample({ strings }: { strings: UiStrings }) {
           </p>
           <div className="home-example-groups">
             <div>
-              <h3>{strings.perfectTitle} ({counts?.perfect.any ?? perfect.length})</h3>
+              <h3>{strings.perfectTitle} ({perfect.length})</h3>
               <ul>
                 {shownPerfect.map((r) => (
                   <li key={r.word}><strong>{r.word}</strong> — {endingLabel(r)} ({r.syllables} {strings.syllableSuffix})</li>
@@ -136,7 +144,7 @@ export default function HomeExample({ strings }: { strings: UiStrings }) {
               )}
             </div>
             <div>
-              <h3>{strings.nearTitle} ({counts?.near.any ?? near.length})</h3>
+              <h3>{strings.nearTitle} ({near.length})</h3>
               <ul>
                 {shownNear.map((r) => (
                   <li key={r.word}><strong>{r.word}</strong> — {endingLabel(r)} ({r.syllables} {strings.syllableSuffix})</li>
@@ -148,7 +156,7 @@ export default function HomeExample({ strings }: { strings: UiStrings }) {
             </div>
           </div>
           <details className="home-example-txt">
-            <summary>Exact copy / TXT export text</summary>
+            <summary>Example TXT for these results with an empty shortlist</summary>
             <pre>{txt()}</pre>
           </details>
           <p className="home-example-tool-link">

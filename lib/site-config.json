@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:c28aa0b465b1335b55551c728fa021085dbc594255e6a14103502291fbe35c9b",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/contact/",
@@ -163,7 +163,7 @@
       "description": "A step-by-step guide to rhyming in English: find the stressed vowel, pick perfect or near rhymes, place them in rhyme schemes, with tool-tested examples.",
       "index": true,
       "navLabel": "How to Rhyme",
-      "lastModified": "2026-12-29",
+      "lastModified": "2026-12-30",
       "canonical": "/how-to-rhyme/"
     }
   ],
