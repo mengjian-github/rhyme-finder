@@ -165,6 +165,17 @@
       "navLabel": "How to Rhyme",
       "lastModified": "2026-12-30",
       "canonical": "/how-to-rhyme/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "Rhyme Finder Methodology: Data Sources and Matching",
+      "description": "How Rhyme Finder decides rhymes: the CMU Pronouncing Dictionary, sound-based perfect and near rhyme groups, syllable counts, and lookups in your browser.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-31",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -175,6 +186,10 @@
     {
       "label": "How to Rhyme",
       "href": "/how-to-rhyme/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -1391,6 +1406,10 @@
         {
           "label": "How to Rhyme",
           "href": "/how-to-rhyme/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         },
         {
           "label": "Contact",

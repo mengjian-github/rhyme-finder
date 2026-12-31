@@ -1,0 +1,286 @@
+{
+  "title": "Rhyme Finder Methodology: Data Sources and Matching",
+  "description": "How Rhyme Finder decides rhymes: the CMU Pronouncing Dictionary, sound-based perfect and near rhyme groups, syllable counts, and lookups in your browser.",
+  "h1": "How Rhyme Finder Works: Data Sources and Matching Method",
+  "heroText": "Open the rhyme finder on the home page and type a word. The results are built from a packaged pronunciation dictionary, matched by sound, and separated into perfect and near groups so you can choose how close the rhyme needs to be. This page sets out where the pronunciations come from, how the matching works and what happens to the word you type.",
+  "ctas": [
+    {
+      "label": "Open the rhyme finder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "data-source",
+      "title": "Where the pronunciations come from",
+      "body": "Trust in a rhyme tool starts with knowing what it reads. Rhyme Finder uses one named pronunciation source. The aim is simple: when a word appears in a result group, you should be able to trace the sound behind it to a dictionary entry and a license. This section names the source and the terms it travels under. Naming the source is part of how the page earns trust: a reader can check where the sounds come from instead of taking a database on faith. The next section explains how that source is loaded and where the lookup runs.",
+      "items": [
+        {
+          "title": "The dictionary",
+          "body": "CMU Pronouncing Dictionary — the Carnegie Mellon University Pronouncing Dictionary, copyright 1993-2015 Carnegie Mellon University."
+        },
+        {
+          "title": "The license",
+          "body": "The dictionary is used under its redistribution license, and the license text ships with the site."
+        },
+        {
+          "title": "What the source is used for",
+          "body": "The finder reads entries from this dictionary when it compares sounds. The rhyme groups are calculated from those entries rather than copied from a hand-written rhyme list."
+        },
+        {
+          "title": "Why a named source matters",
+          "body": "A named source can be checked. A reader can see the dictionary, its copyright line and its license rather than being asked to trust an unnamed database."
+        }
+      ]
+    },
+    {
+      "id": "download-and-privacy",
+      "title": "Downloaded once, then looked up on your device",
+      "body": "Rhyme Finder does its matching in the browser, not on a server. That shape is what protects the word you type. The first load is the only step that brings data in; after that, the lookup is a local operation. The privacy policy on [privacy](/privacy/) sets out what is counted when you visit. This section separates the first download, the lookup and the handling of the typed word, so you can see which part happens once and which part happens every time you search.",
+      "items": [
+        {
+          "title": "First load",
+          "body": "The dictionary and the frequency list are downloaded once into the browser."
+        },
+        {
+          "title": "After that",
+          "body": "Lookups run on the visitor's own device."
+        },
+        {
+          "title": "The typed word",
+          "body": "The word typed is never sent to a server or stored."
+        },
+        {
+          "title": "No account step",
+          "body": "A lookup does not require an account or a sign-in."
+        },
+        {
+          "title": "Why local matching was chosen",
+          "body": "Running the matching in the browser keeps the lookup on your device and avoids a remote query for each word."
+        },
+        {
+          "title": "Searching again",
+          "body": "A second lookup uses the same local data; there is no new server request for the word."
+        }
+      ]
+    },
+    {
+      "id": "sound-not-spelling",
+      "title": "Rhymes are decided by sound, not spelling",
+      "body": "Rhyme Finder decides rhymes by sound, not spelling. That rule is what makes the results trustworthy. English spelling is a poor guide to sound, so a spelling-based tool would miss pairs that rhyme and accept pairs that do not. The dictionary gives the finder a sequence of sounds to compare, and the rest of the method follows from that. The examples below show the difference on real words.",
+      "items": [
+        {
+          "title": "How a word is stored",
+          "body": "The dictionary stores each word as phonemes, the individual sounds of its pronunciation."
+        },
+        {
+          "title": "The love test",
+          "body": "love and dove match while love and move do not."
+        },
+        {
+          "title": "Why spelling misleads",
+          "body": "Letters can look alike while the sounds differ, or look different while the sounds match. The matching compares phonemes, not letter strings."
+        },
+        {
+          "title": "What the comparison uses",
+          "body": "The finder reads the pronunciation recorded for each word rather than looking at the last letters of the spelling."
+        },
+        {
+          "title": "A spelling trap",
+          "body": "though, through and rough look similar on the page, but their vowels differ; the finder follows the recorded sounds, not the shared letters."
+        },
+        {
+          "title": "Why the phoneme view helps",
+          "body": "Once each word is a sequence of sounds, the question becomes which sequences share an ending, not which spellings look similar."
+        }
+      ]
+    },
+    {
+      "id": "perfect-rhymes",
+      "title": "Perfect rhymes: the whole ending from the last stressed vowel",
+      "body": "Perfect rhymes are the tightest match the finder reports. They are the group most writers check first, because the full ending agrees. The rule is about the end of the word, not the whole word, and the examples below show how it works on short words, longer words and stressed vowels.",
+      "items": [
+        {
+          "title": "Where the ending starts",
+          "body": "A word's rhyme ending begins at its last stressed vowel and runs to the end of the word."
+        },
+        {
+          "title": "When it is perfect",
+          "body": "Two words are perfect rhymes when those endings are identical sounds."
+        },
+        {
+          "title": "Short pairs",
+          "body": "night and light, cat and hat, blue and through are perfect pairs."
+        },
+        {
+          "title": "A longer pair",
+          "body": "motion and ocean share everything from their stressed vowel to the end, which makes them a multisyllabic perfect pair."
+        },
+        {
+          "title": "Stress placement example",
+          "body": "In allow, the stress falls on the second syllable, so the rhyme ending starts there, on the ow sound."
+        },
+        {
+          "title": "What does not matter",
+          "body": "The words do not have to look alike or have the same number of letters; the ending sounds decide the match."
+        },
+        {
+          "title": "Why longer endings matter",
+          "body": "A multisyllabic ending can make a rhyme feel stronger because more of the word agrees, not just the final beat."
+        }
+      ]
+    },
+    {
+      "id": "near-rhymes",
+      "title": "Near rhymes: a separate group, never mixed in",
+      "body": "Near rhymes are the second kind of match. They are useful when a perfect rhyme would bend the meaning of a line or when a looser sound suits the passage. The group is not a dumping ground for imperfect matches; it is a separate list with its own rule. If you are deciding when a near rhyme is the right choice, the writing guide on [how to rhyme](/how-to-rhyme/) covers where rhymes go in a line. The items below define the group and explain why it stays separate.",
+      "items": [
+        {
+          "title": "What they share",
+          "body": "Near rhymes share the final vowel sound but differ in the sounds after it."
+        },
+        {
+          "title": "Where they appear",
+          "body": "They are listed in their own group and are never mixed into the perfect list."
+        },
+        {
+          "title": "Why the groups stay apart",
+          "body": "A writer may want a perfect rhyme for a closing line and a near rhyme for a looser line. Keeping the groups separate makes that choice visible instead of hiding it in one mixed list."
+        },
+        {
+          "title": "What a near rhyme is not",
+          "body": "It is not a failed perfect rhyme; it is a different level of match, shown in its own list."
+        },
+        {
+          "title": "When to use one",
+          "body": "Reach for the near group when the exact ending would force the line into a meaning you do not want. The separate list lets you choose that looseness on purpose."
+        },
+        {
+          "title": "How to read the near list",
+          "body": "Read the near list as options, not as a downgraded perfect list. A near rhyme can be the better choice when the exact ending would sound forced."
+        }
+      ]
+    },
+    {
+      "id": "syllables",
+      "title": "Syllable counts and the syllable filter",
+      "body": "Syllable counts are there to match the length a line needs. A rhyme that sounds right can still fail if the word is too long or too short for the beat, so the finder lets you narrow the list by syllable count. The filter is a way to narrow after the matching, not a change to the matching itself. This matters when a line already has a fixed rhythm: a rhyme that is too long can push the stress off the beat, and a rhyme that is too short can leave the line sounding clipped. The items below explain where the count comes from and how the filter is used.",
+      "items": [
+        {
+          "title": "Where the count comes from",
+          "body": "Syllable counts come from the stress marks in the dictionary entry."
+        },
+        {
+          "title": "The filter",
+          "body": "The syllable filter — Any, 1, 2, 3, 4+ — narrows results to the word length a line needs."
+        },
+        {
+          "title": "Using 4+",
+          "body": "The 4+ choice covers words of four syllables or more, so longer words stay available without a separate option for every count."
+        },
+        {
+          "title": "When to narrow",
+          "body": "Set the filter to Any to see the full list, then choose a count once the line's beat is fixed."
+        },
+        {
+          "title": "What the filter does not change",
+          "body": "The filter narrows results; it does not change what counts as a perfect or near rhyme."
+        },
+        {
+          "title": "Why the count follows the pronunciation",
+          "body": "Because the count is read from stress marks in the entry, it follows the recorded pronunciation rather than a spelling rule."
+        },
+        {
+          "title": "What Any shows",
+          "body": "Any leaves the list unnarrowed so you can see every syllable length before you decide."
+        }
+      ]
+    },
+    {
+      "id": "pronunciations-and-order",
+      "title": "Multiple pronunciations and how results are ordered",
+      "body": "After matching, two details shape the list you see: multiple pronunciations and the order of entries inside a group. The finder does not hide either one. These choices affect what you see after the rhyme has been found; they do not change the sound rule itself. The items below give the rule for each.",
+      "items": [
+        {
+          "title": "More than one recorded pronunciation",
+          "body": "When a spelling has more than one recorded pronunciation, the finder compares it under each of them."
+        },
+        {
+          "title": "Frequency order",
+          "body": "Inside each group, results are ordered by how common the word is, using a frequency list. Common words come first."
+        },
+        {
+          "title": "Group size",
+          "body": "Each group lists up to 60 entries."
+        },
+        {
+          "title": "Why common words first",
+          "body": "A common word is easier to fit into a line and easier for a listener to catch."
+        },
+        {
+          "title": "What the cap does",
+          "body": "The cap keeps a group to a readable list while the frequency order decides which entries appear."
+        },
+        {
+          "title": "What multiple pronunciations mean for a search",
+          "body": "A spelling with two readings can therefore belong under more than one ending; say the pair aloud to keep the reading your line uses."
+        },
+        {
+          "title": "What the frequency list is",
+          "body": "The frequency list is the ordering source, not a pronunciation source."
+        }
+      ]
+    },
+    {
+      "id": "missing-words-and-contact",
+      "title": "When a word is missing, and how to report a wrong rhyme",
+      "body": "The finder does not fill gaps with guesses. A guessed result would be hard to tell from a real one unless you checked every word yourself. The items below separate the clear miss from the report path. A clear miss is a signal about the dictionary, not a judgement about the word you typed; the word may be real and still absent from the source.",
+      "items": [
+        {
+          "title": "When a word is missing",
+          "body": "Words the dictionary does not contain return a clear miss instead of a guess."
+        },
+        {
+          "title": "Why no guess",
+          "body": "A made-up rhyme would look like a result and send you away with a word that does not rhyme."
+        },
+        {
+          "title": "How to report",
+          "body": "A missing word or a wrong rhyme can be reported on the [contact page](/contact/)."
+        },
+        {
+          "title": "What a clear miss tells you",
+          "body": "It tells you the dictionary has no entry to compare, so the finder has nothing to match."
+        },
+        {
+          "title": "What a wrong rhyme looks like",
+          "body": "A wrong rhyme is a result that does not sound right to you when you say the pair aloud."
+        },
+        {
+          "title": "Why reporting helps",
+          "body": "Reports point to a missing entry or a comparison that needs a look."
+        }
+      ]
+    },
+    {
+      "id": "what-it-is-for",
+      "title": "What Rhyme Finder is for",
+      "body": "Rhyme Finder is for the moment a line gets stuck at its ending. The tool gives you a sound-based list, separated into perfect and near rhymes, so you can pick a word that fits the line and keep writing. The method on this page exists to make that list honest: pronunciations you can trace and matching rules you can follow. When you are ready, [open the rhyme finder](/) and type your word. The point is to get you back to the line you were writing, not to keep you reading about the method.",
+      "items": [
+        {
+          "title": "A writing tool, not a generator",
+          "body": "The finder returns candidate words for you to choose from; it does not write the line for you."
+        },
+        {
+          "title": "What you leave with",
+          "body": "You leave with a group of sound-matched words you can use in the line you are writing."
+        },
+        {
+          "title": "Why the method is here",
+          "body": "The method page is here so the result list can be checked and trusted, not just used once."
+        }
+      ]
+    }
+  ]
+}

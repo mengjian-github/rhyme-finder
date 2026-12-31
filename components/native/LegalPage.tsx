@@ -5,7 +5,13 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { SiteEvents } from "@/components/SiteEvents";
 import { renderSection, renderInline } from "@/components/site/DocBody";
 
-export default async function LegalPage({ keyName }: { keyName: string }) {
+export default async function LegalPage({
+  keyName,
+  related,
+}: {
+  keyName: string;
+  related?: { label: string; href: string }[];
+}) {
   const content = await loadPageContent(keyName);
   const t = uiStringsFor("en");
   return (
@@ -23,6 +29,11 @@ export default async function LegalPage({ keyName }: { keyName: string }) {
           {content.ctas?.map((c) => (
             <p key={c.href} className="doc-back">
               <a href={c.href}>{c.label}</a>
+            </p>
+          ))}
+          {related?.map((r) => (
+            <p key={r.href} className="doc-back">
+              <a href={r.href}>{r.label}</a>
             </p>
           ))}
           {content.faq && content.faq.length > 0 && (
