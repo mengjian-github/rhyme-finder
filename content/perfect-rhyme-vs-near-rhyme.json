@@ -1,0 +1,201 @@
+{
+  "title": "Perfect Rhyme vs Near Rhyme: What Makes a Rhyme Perfect",
+  "description": "Perfect rhyme matches every sound from the stressed vowel to the end of the word; near rhyme shares only the vowel. Tool-checked pairs, step-by-step checks, assonance and consonance, and when to use each.",
+  "h1": "Perfect Rhyme vs Near Rhyme",
+  "heroText": "A perfect rhyme repeats every sound from the last stressed vowel to the end of the word: love and glove both end in an uh sound plus v, so the match is complete. A near rhyme, also called a slant rhyme, keeps the final vowel sound but lets what follows differ: time ends in ay plus m, line in ay plus n. This page walks through checked pairs from the [rhyme finder](/) group by group, so you can see exactly which sounds match and which do not, then choose the closer or looser ending your line needs.",
+  "ctas": [
+    {
+      "label": "Open the rhyme finder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "perfect-rhyme",
+      "title": "What makes a rhyme perfect",
+      "body": "Say the word aloud and find the last vowel you stress. Keep that vowel and every sound after it, all the way to the end of the word: that stretch is what has to match. The letters before the stressed vowel play no part, which is why love and glove pair cleanly even though they start differently. Every pair in the table below was checked in the [rhyme finder](/) and appears in its perfect group.",
+      "table": {
+        "caption": "Perfect rhyme pairs checked in the rhyme finder",
+        "columns": ["Example pair", "Spoken ending", "Where the match starts", "Finder group"],
+        "rows": [
+          { "cells": ["love / glove", "AH V", "stressed vowel uh + final v", "Perfect"] },
+          { "cells": ["time / rhyme", "AY M", "stressed vowel ay + final m", "Perfect"] },
+          { "cells": ["night / light", "AY T", "stressed vowel ay + final t", "Perfect"] },
+          { "cells": ["blue / through", "UW", "stressed vowel oo, no final consonant", "Perfect"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "The vowel must match exactly",
+          "body": "Both words need the same stressed vowel sound. love and glove share the uh of huh; time and rhyme share the ay of my. Same letters with a different vowel are not a rhyme: love and move both end in the letter e, but love ends in uh plus v and move ends in oo plus v, so the finder puts move in neither list for a search on love."
+        },
+        {
+          "title": "Every consonant after it must match too",
+          "body": "From that vowel onward, the final consonant or consonant blend has to be identical. night and light both end in ay plus t; blue and through both end in a bare oo with nothing after it. One sound out of place turns a perfect rhyme into a near one."
+        },
+        {
+          "title": "What sits before the vowel is free",
+          "body": "The opening consonants never have to match. night and light start differently, love and glove start differently, and the rhymes still land perfectly. This is why spelling alone never decides: the match is measured from the stressed vowel, not from the first letter."
+        }
+      ]
+    },
+    {
+      "id": "checking-pairs",
+      "title": "Checking four pairs step by step",
+      "body": "The finder judges a pair the way your ear does, in a fixed order: locate the stressed vowel, compare everything after it, count the syllables, and ignore the spelling. Here is that check walked through one pair at a time, using the same pairs the [rhyme finder](/) places in the perfect group.",
+      "steps": [
+        {
+          "title": "love / glove — stressed vowel position",
+          "body": "Both words are one syllable, so the stressed vowel is the only vowel in the word: the uh sound. From there to the end, both words say uh plus v. Vowel and final consonant match, so the pair is perfect. The extra letters in glove are silent and change nothing."
+        },
+        {
+          "title": "time / rhyme — final consonant blend",
+          "body": "Both are one syllable with the ay vowel followed by a single m. The spelling diverges from the first letter, time starting with t and rhyme with rh, but the check runs from the stressed vowel onward, where both read ay plus m. Perfect rhyme, two syllables counted as one each."
+        },
+        {
+          "title": "night / light — consonant blend at the end",
+          "body": "One syllable each. The stressed vowel is ay and the word ends in a single t sound, spelled -ght in both words. The letters gh are silent, so the ending is ay plus t, not a longer blend. Identical endings make it a perfect rhyme."
+        },
+        {
+          "title": "blue / through — why spelling alone is not enough",
+          "body": "Both words end on a bare oo vowel with no consonant after it, so the endings are identical and the pair is perfect. Now compare a pair that looks alike: love and move. Their letters line up at the end, but the spoken endings are uh plus v and oo plus v. Different vowels mean no rhyme, and the finder lists them in perfect only when the sounds match, never when the letters do."
+        }
+      ],
+      "items": [
+        {
+          "title": "Syllable count comes last",
+          "body": "Syllables are read from the stress marks in the pronunciation, not from the length of the word. Every perfect pair above is one syllable against one syllable, which is why none of them drags when a line needs a short ending."
+        },
+        {
+          "title": "One reading at a time",
+          "body": "If a word has more than one pronunciation, the finder checks each reading separately. Say the word in a sentence first and keep the reading your line actually uses."
+        }
+      ]
+    },
+    {
+      "id": "near-rhyme",
+      "title": "Near rhyme (slant rhyme): where it only partly matches",
+      "body": "A near rhyme, or slant rhyme, keeps the final vowel sound of the ending but lets the consonants after it differ. It is a deliberate looseness, not a failed perfect rhyme: the ear hears the vowel return and accepts the slight mismatch for the sake of meaning or tone. Both pairs below are labelled near in the [rhyme finder](/) because the vowel matches and the sound after it does not.",
+      "table": {
+        "caption": "Near rhyme pairs with the sound that matches and the sound that differs",
+        "columns": ["Example pair", "Shared sound", "Sound that differs", "Finder group"],
+        "rows": [
+          { "cells": ["love / enough", "the uh vowel", "final consonant v vs f", "Near"] },
+          { "cells": ["time / line", "the ay vowel", "final consonant m vs n", "Near"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "love / enough",
+          "body": "love ends in uh plus v; enough ends in uh plus f. The stressed vowel matches, the final consonant does not, so the finder files it under near. The two words share the vowel your ear holds longest, which is why the pair still sounds related at a line end."
+        },
+        {
+          "title": "time / line",
+          "body": "time ends in ay plus m; line ends in ay plus n. The ay vowel matches and the last consonant differs, which is exactly the near pattern the finder looks for. Swap line for lime and the pair becomes perfect, because the m returns."
+        },
+        {
+          "title": "When to reach for a near rhyme",
+          "body": "Use one when the perfect rhyme would bend the line's meaning, when the perfect option is a cliché, or when you want a modern, unresolved sound. The mismatch is small enough to read as rhyme and loose enough to keep the sentence honest."
+        }
+      ]
+    },
+    {
+      "id": "assonance-consonance",
+      "title": "Assonance and consonance: looser sound repeats",
+      "body": "Assonance repeats a vowel sound and consonance repeats a consonant sound, without requiring the whole ending to line up. The finder keeps only two groups, perfect and near, so pairs held together by assonance or consonance alone appear in neither list: their endings differ in the final vowel or the consonants in a way the near rule does not accept. That does not make them useless; they are the tools songwriters reach for when the ear wants an echo, not a full rhyme.",
+      "table": {
+        "caption": "Assonance and consonance pairs and the group the finder puts each in",
+        "columns": ["Example pair", "Device", "Shared sound", "Finder group"],
+        "rows": [
+          { "cells": ["day / baby", "Assonance", "the ay vowel", "Neither list"] },
+          { "cells": ["night / tiger", "Assonance", "the ay vowel", "Neither list"] },
+          { "cells": ["time / minor", "Assonance", "the ay vowel", "Neither list"] },
+          { "cells": ["luck / like", "Consonance", "final k consonant", "Neither list"] },
+          { "cells": ["moon / line", "Consonance", "final n consonant", "Neither list"] },
+          { "cells": ["star / store", "Consonance", "final r consonant", "Neither list"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "Assonance inside a line",
+          "body": "The vowel repeats and the consonants around it change freely. The sky turned gray and the day went quiet. / I rocked the baby through the slow parade. — the ay sound threads the two lines without a clean end rhyme. Another: The tiger paced the wire all night / and left me wide awake till morning."
+        },
+        {
+          "title": "Consonance inside a line",
+          "body": "The consonant repeats while the vowels differ. It wasn't luck that got me here, / it felt a lot like falling. — the k of luck echoes in like. Another: We drove the long road by the moon / and never crossed the line. — the final n holds the two line ends together."
+        },
+        {
+          "title": "When songwriters switch to them",
+          "body": "In a chorus or a sung line, the melody carries the tune, so a repeated vowel is enough to bind two lines and nothing sounds forced. In rap, consonance at the line end lets a writer keep a hard consonant as a beat while the vowel stays free. Reach for either when a perfect rhyme feels too neat or too obvious, and the near rhyme is still too close."
+        }
+      ]
+    },
+    {
+      "id": "result-groups",
+      "title": "Which result group each pair lands in, and how the syllable filter narrows the list",
+      "body": "Every search in the [rhyme finder](/) returns two groups, Perfect and Near. Perfect holds words whose spoken ending from the stressed vowel to the end matches the query exactly. Near holds words whose final vowel matches but whose ending after it differs. Anything that shares only an assonant vowel or a consonant, like the pairs in the table above, is shown in neither group. Here is the whole set of examples from this page in one place.",
+      "table": {
+        "caption": "Every example pair on this page and the result group it appears in",
+        "columns": ["Example pair", "Group in the finder", "Why"],
+        "rows": [
+          { "cells": ["love / glove", "Perfect", "identical ending uh + v"] },
+          { "cells": ["time / rhyme", "Perfect", "identical ending ay + m"] },
+          { "cells": ["night / light", "Perfect", "identical ending ay + t"] },
+          { "cells": ["blue / through", "Perfect", "identical ending oo"] },
+          { "cells": ["love / enough", "Near", "vowel matches, final consonant differs"] },
+          { "cells": ["time / line", "Near", "vowel matches, final consonant differs"] },
+          { "cells": ["day / baby", "Neither list", "assonance only: ay repeats, final vowel differs"] },
+          { "cells": ["luck / like", "Neither list", "consonance only: final k repeats, vowel differs"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "How the syllable filter narrows a longer ending",
+          "body": "The Syllables control keeps only candidates with the number of syllables you pick, counted from the pronunciation. Searching time with Syllables set to Any returns a long list spanning one- and two-syllable words such as crime and anytime. Set it to 1 and the two-syllable entries drop out, leaving words that fit a line with one beat left for its ending."
+        },
+        {
+          "title": "Use it when the line is already tight",
+          "body": "If the ending sits at the end of a metered line, choose the syllable count before you choose the word. For multi-syllable endings the whole tail counts: motion and ocean match from the stressed vowel across the final two syllables, so they will appear together at a higher syllable count."
+        }
+      ]
+    },
+    {
+      "id": "choosing",
+      "title": "Perfect or near at the end of a line",
+      "body": "The exact ending lands hardest and closes a thought; the near ending is softer and keeps the line open. Match the choice to the job the line is doing, and check the pair in the [rhyme finder](/) before you commit to it. Each rewrite below is a before and after in the same voice.",
+      "items": [
+        {
+          "title": "Verse — let the last line land clean",
+          "body": "Before: The night was cold, the wind was strong, / I kept on walking all night long. After: The night was cold, the wind was strong, / I kept on walking till the dawn. In a verse, strong and long is a perfect rhyme but repeats night and closes too neatly. strong and dawn is a near rhyme — the vowel matches and the final consonant does not — so the second line opens outward instead of repeating."
+        },
+        {
+          "title": "Chorus — the repeated ending wants the fullest sound",
+          "body": "Before: Hold on tight, we're almost home, / keep the porch light burning low. After: Hold on tight, we're almost home, / we're almost home, we're not alone. A chorus repeats, so its ending should sound settled every time it returns. home and low is only a near rhyme; home and alone is perfect and matches the hook exactly. Use a near rhyme in a chorus only when you deliberately want one line left hanging."
+        },
+        {
+          "title": "Rap — swap the obvious pair for a tight one, or open it on purpose",
+          "body": "Before: I put the city on my back and made it rhyme, / I turned the pressure into diamond every time. After: I put the city on my back and drew the line, / and turned the pressure into diamond every time. rhyme and time is perfect and predictable; line and time is near, and on a rap beat that one changed consonant gives the bar a sharper edge. Keep the perfect rhyme where the bar must punch, and the near rhyme where the flow should slide."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is a slant rhyme a real rhyme?",
+      "answer": "Yes. A slant rhyme, or near rhyme, is a standard rhyme in poetry and song: it keeps the final vowel sound and lets the sound after it differ, as in time and line. The [rhyme finder](/) lists these pairs in its Near group rather than rejecting them."
+    },
+    {
+      "question": "What counts as a perfect rhyme in rap?",
+      "answer": "The same rule as anywhere: every sound from the last stressed vowel to the end of the word must match. Rap often stretches that across several syllables — motion and ocean share the whole two-syllable ending — so a longer perfect match can carry a bar."
+    },
+    {
+      "question": "Slant rhyme vs assonance?",
+      "answer": "A slant (near) rhyme shares the final vowel sound of the two words, with the ending after it differing, so the finder groups it under Near. Assonance only repeats a vowel sound, often inside lines and not at the ending, so those pairs fall in neither of the finder's two groups."
+    },
+    {
+      "question": "Why does the finder label some pairs near?",
+      "answer": "Because the two words share their final vowel but not everything after it. time ends in ay plus m and line ends in ay plus n, so the vowel matches and the final consonant differs. When the whole ending matches, the same pair moves to the Perfect group."
+    }
+  ]
+}

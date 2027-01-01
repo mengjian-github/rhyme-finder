@@ -9,6 +9,7 @@ import AboutPage from "./AboutPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import HowToRhymePage from "./HowToRhymePage";
+import PerfectRhymeVsNearRhymePage from "./PerfectRhymeVsNearRhymePage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/how-to-rhyme/": HowToRhymePage,
+  "/perfect-rhyme-vs-near-rhyme/": PerfectRhymeVsNearRhymePage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
 };

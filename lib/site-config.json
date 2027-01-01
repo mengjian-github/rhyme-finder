@@ -167,6 +167,17 @@
       "canonical": "/how-to-rhyme/"
     },
     {
+      "path": "/perfect-rhyme-vs-near-rhyme/",
+      "contentKey": "perfect-rhyme-vs-near-rhyme",
+      "role": "guide",
+      "title": "Perfect Rhyme vs Near Rhyme: What Makes a Rhyme Perfect",
+      "description": "Perfect rhyme matches every sound from the stressed vowel to the end of the word; near rhyme shares only the vowel. Tool-checked pairs, step-by-step checks, assonance and consonance, and when to use each.",
+      "index": true,
+      "navLabel": "Perfect vs Near Rhyme",
+      "lastModified": "2026-12-31",
+      "canonical": "/perfect-rhyme-vs-near-rhyme/"
+    },
+    {
       "path": "/about/",
       "contentKey": "about",
       "role": "about",
@@ -1406,6 +1417,10 @@
         {
           "label": "How to Rhyme",
           "href": "/how-to-rhyme/"
+        },
+        {
+          "label": "Perfect vs Near Rhyme",
+          "href": "/perfect-rhyme-vs-near-rhyme/"
         },
         {
           "label": "About",
