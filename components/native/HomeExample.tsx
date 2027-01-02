@@ -3,9 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { countBySyllables, findRhymes, type RhymeWord } from "@/lib/rhyme-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 type Filter = "any" | "1" | "2" | "3" | "4+";
 type Status = "working" | "result" | "unknown" | "error" | "loading";
+type ExampleEventKind = "start" | "complete" | "error";
 
 const FILTERS: { key: Filter; labelKey: "syllableAny" | "syllableOne" | "syllableTwo" | "syllableThree" | "syllableFourPlus" }[] = [
   { key: "any", labelKey: "syllableAny" },
@@ -17,6 +19,30 @@ const FILTERS: { key: Filter; labelKey: "syllableAny" | "syllableOne" | "syllabl
 
 function endingLabel(word: RhymeWord): string {
   return word.ending.replace(/\s+/g, " ").trim();
+}
+
+function queryToken(): string {
+  try {
+    return Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  }
+}
+
+function exampleEventName(kind: ExampleEventKind): string {
+  return `example_task_${kind}`;
+}
+
+function exampleProps(
+  token: string,
+  extra: Record<string, string | number | boolean> = {},
+): Record<string, string | number | boolean> {
+  return {
+    query_id: token,
+    source: "example",
+    sample: "example",
+    ...extra,
+  };
 }
 
 /**
@@ -35,16 +61,22 @@ export default function HomeExample({ strings }: { strings: UiStrings }) {
   const [searched, setSearched] = useState("love");
   const revision = useRef(0);
 
-  const run = useCallback(async (raw: string, f: Filter) => {
+  const run = useCallback(async (raw: string, f: Filter, report = true) => {
     const ticket = ++revision.current;
+    const queryId = report ? queryToken() : "";
     setStatus("working");
     setCounts(null);
+    if (report) track(exampleEventName("start"), exampleProps(queryId), { transition: true });
     const [outcome, chipCounts] = await Promise.all([findRhymes(raw, f), countBySyllables(raw)]);
     if (ticket !== revision.current) return;
     setSearched(raw.trim().toLowerCase().replace(/\s+/g, " "));
     if (outcome.status !== "ok") {
       setStatus(outcome.status);
       setCounts(chipCounts);
+      if (report) {
+        const code = outcome.status === "unknown" ? "unknown-word" : "load-failed";
+        track(exampleEventName("error"), exampleProps(queryId, { error: code }), { transition: true });
+      }
       return;
     }
     setPerfect(outcome.perfect);
@@ -52,9 +84,10 @@ export default function HomeExample({ strings }: { strings: UiStrings }) {
     setEnding(outcome.ending);
     setCounts(chipCounts);
     setStatus("result");
+    if (report) track(exampleEventName("complete"), exampleProps(queryId), { transition: true });
   }, []);
 
-  useEffect(() => { void run("love", "any"); }, [run]);
+  useEffect(() => { void run("love", "any", false); }, [run]);
 
   const changeWord = (next: string) => { setWord(next); };
   const submit = () => { if (word.trim()) void run(word, filter); };
