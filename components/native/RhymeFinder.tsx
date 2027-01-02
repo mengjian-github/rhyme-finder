@@ -3,11 +3,37 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { findRhymes, type RhymeWord } from "@/lib/rhyme-engine";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 type Filter = "any" | "1" | "2" | "3" | "4";
 type Status = "idle" | "working" | "result" | "error";
+type QuerySource = "user" | "example";
 
 const TRY_WORDS = ["love", "orange", "storm"];
+
+function queryToken(): string {
+  try {
+    return Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  }
+}
+
+function queryEventName(kind: "start" | "complete" | "error", source: QuerySource): string {
+  return source === "example" ? `example_task_${kind}` : `task_${kind}`;
+}
+
+function queryProps(
+  token: string,
+  source: QuerySource,
+  extra: Record<string, string | number | boolean> = {},
+): Record<string, string | number | boolean> {
+  return {
+    query_id: token,
+    ...(source === "example" ? { source: "example", sample: "example" } : {}),
+    ...extra,
+  };
+}
 
 function spokenEndingLabel(word: RhymeWord): string {
   return word.ending.replace(/\s+/g, " ").trim();
@@ -69,17 +95,19 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
   }, [status, perfect, near]);
 
   const run = useCallback(
-    (raw: string, f: Filter, preferredEnding = "") => {
+    (raw: string, f: Filter, preferredEnding = "", source: QuerySource = "user") => {
       const w = raw.trim().toLowerCase();
       if (!w) {
         inputRef.current?.focus();
         return;
       }
+      const queryId = queryToken();
       const ticket = ++revision.current;
       setPickFocus(0);
       setCopied(null);
       setStatus("working");
       setErrorCode(null);
+      track(queryEventName("start", source), queryProps(queryId, source), { transition: true });
       findRhymes(w, f === "4" ? "4+" : f === "any" ? "any" : f, preferredEnding)
         .then((outcome) => {
           if (ticket !== revision.current) return;
@@ -90,18 +118,23 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
             setEndings(outcome.endings);
             setSearched(w);
             setStatus("result");
+            track(queryEventName("complete", source), queryProps(queryId, source), { transition: true });
             requestAnimationFrame(() => {
               if (ticket === revision.current) outputRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
             });
           } else {
-            setErrorCode(outcome.status === "unknown" ? "unknown-word" : "load-failed");
+            const code = outcome.status === "unknown" ? "unknown-word" : "load-failed";
+            setErrorCode(code);
             setStatus("error");
+            track(queryEventName("error", source), queryProps(queryId, source, { error: code }), { transition: true });
           }
         })
         .catch(() => {
           if (ticket !== revision.current) return;
-          setErrorCode("load-failed");
+          const code = "load-failed";
+          setErrorCode(code);
           setStatus("error");
+          track(queryEventName("error", source), queryProps(queryId, source, { error: code }), { transition: true });
         });
     },
     [],
@@ -243,6 +276,7 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
       data-operation="tool-spec"
       data-state={status === "idle" ? "idle" : status === "working" ? "working" : status}
       data-error={errorCode ?? undefined}
+      data-shipsite-manual-tasks="true"
     >
       <form className="tool-form" onSubmit={onSubmit}>
         <div className="tool-fields">
@@ -265,7 +299,7 @@ export default function RhymeFinder({ strings }: { strings: UiStrings }) {
             <div className="try-words">
               <span className="try-label">{strings.sample}</span>
               {TRY_WORDS.map((w) => (
-                <button type="button" key={w} className="try-word" data-shipsite-sample onClick={() => { setWord(w); run(w, filter); }}>
+                <button type="button" key={w} className="try-word" data-shipsite-sample onClick={() => { setWord(w); run(w, filter, "", "example"); }}>
                   {w}
                 </button>
               ))}
